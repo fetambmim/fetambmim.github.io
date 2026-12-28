@@ -1,0 +1,923 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mireia · Portfolio</title><style>*{box-sizing:border-box}body{margin:0;color:#28180f;background:radial-gradient(ellipse at 68% 30%,#fff9ef,#f4e7d4 85%);min-height:100svh;font-family:'Times New Roman',serif}body:after{content:'';position:fixed;inset:0;filter:url(#grain);opacity:.28;mix-blend-mode:multiply;pointer-events:none;z-index:20}button,a{color:inherit}button{background:none;border:none;cursor:pointer;padding:0;font:inherit}button:hover,a:hover{color:#892938}header,nav,aside{display:flex;align-items:center}header{position:relative;z-index:4;padding:0 3.2vw;height:10svh;font:clamp(15px,1.22vw,22px) Arial}#brand{margin-right:auto;font:2em 'Times New Roman';letter-spacing:-.06em}nav{gap:3vw}aside{margin-left:3vw;gap:12px;font-size:.86em}aside button{padding:7px 0;opacity:.65}aside [aria-pressed=true]{opacity:1;border-bottom:1px solid}
+main{height:90svh;overflow:hidden;position:relative}h1{font:normal min(23vw,37svh)/.85 'Baskerville Old Face',Baskerville,'Times New Roman',serif;letter-spacing:-.092em;margin:0 auto;width:max-content;padding-right:.08em;position:relative;transform:scaleX(.93)}h1 svg{position:absolute;width:75%;right:-25%;top:61%;color:#821e32;transform:rotate(-6deg);z-index:1}
+#files{position:absolute;inset:44% 0 0}.folder{position:absolute;top:calc(var(--n)*20%);left:0;width:100%;height:100%;transition:transform .42s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 -3px 4px #49240b38);text-align:left;color:#24180f}.folder:hover,.folder:focus-visible{transform:translateY(-3.3svh);color:#28180f}.folder:focus-visible b{text-decoration:underline}.paper,.folder b{position:absolute;background:linear-gradient(170deg,#ffffff1a,transparent 34%),var(--c);box-shadow:inset 0 2px 2px #ffffff94}.paper{inset:12% 0 0;border-radius:3vw 3vw 0 0}.folder b{font:normal min(3vw,4.7svh) Georgia,serif;letter-spacing:-.05em;left:var(--x);height:13%;width:26%;top:0;text-align:center;padding-top:.9svh;clip-path:polygon(0 100%,3% 92%,10% 12%,13% 0,87% 0,90% 12%,97% 92%,100% 100%)}.folder b:after,.paper:after{content:'';position:absolute;inset:0;filter:url(#grain);mix-blend-mode:overlay;opacity:.63}
+.photo{background:url(mim1.png) var(--pos)/200% 200%;display:block;aspect-ratio:1}.folder .photo{position:absolute;left:var(--l);width:29%;bottom:82%;transform:rotate(var(--r));border:.78vw solid #faf3e6;box-shadow:0 5px 13px #32130055;transition:bottom .45s;aspect-ratio:2.6;background-size:200% auto;background-position:var(--crop)}.folder:hover .photo{bottom:86%}.folder:last-child .photo{width:53%;aspect-ratio:5.7}.clip{position:absolute;left:77%;top:9%;height:4vw;width:6vw;background:linear-gradient(100deg,#181615,#48433c 15%,#13110f 30%,#262321 90%,#000);border-radius:4px;box-shadow:0 5px 7px #3217;transform:rotate(5deg)}.clip:before{content:'';position:absolute;bottom:40%;left:23%;width:45%;height:158%;border:.35vw ridge #a69783;border-radius:48% 48% 15% 15%;box-shadow:1px 1px 2px #1117}
+article{padding:3vh 7vw 8vh}#back,figcaption,article button,article a{font:16px Arial}#content{display:flex;flex-wrap:wrap;align-items:center;gap:4vw;margin-top:5vh}#content>div{flex:1;min-width:260px}h2{font:normal clamp(52px,7vw,150px)/1 Georgia;letter-spacing:-.07em;margin:0 0 4vh}p{font:clamp(20px,2vw,40px)/1.4 Georgia;max-width:31em}figure{width:min(40vw,58vh);margin:0;padding:1vw;background:#fffaf0;box-shadow:0 6px 26px #54341633;transform:rotate(2deg)}figcaption{padding:12px;font-size:13px}.link{display:block;border-top:1px solid;width:100%;text-align:left;padding:18px 0;font-size:20px}.link:hover{padding-left:8px}article a{display:inline-block;padding:12px 0}
+@media(max-aspect-ratio:1/1){header{height:13svh;flex-wrap:wrap;padding:0 5vw}nav{order:3;width:100%;justify-content:space-between}main{height:87svh}h1{margin-top:7svh;font-size:26vw}h1 svg{right:-10%;top:80%}#files{top:43%}.folder b{font-size:min(5.3vw,4svh);width:45%;padding-top:1.6svh}.folder .photo{left:54%;width:42%;aspect-ratio:1.5;border-width:1.4vw}.folder:last-child .photo{width:45%;aspect-ratio:2}.clip{width:10vw;height:7vw}figure{width:100%;padding:3vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.folder .photo{pointer-events:none;aspect-ratio:3.4}.folder:first-child .photo{width:24%;left:73%}.folder{height:100%}h1 svg{right:-15%;width:65%}
+@media(max-aspect-ratio:1/1){.folder .photo,.folder:first-child .photo{width:39%;left:59%;aspect-ratio:1.55}.folder b{left:min(var(--x),10%)}h1 svg{right:-5%;width:80%}}
+@media(max-width:600px){#files{top:39%}.folder b{height:14%}.folder .photo,.folder:first-child .photo{aspect-ratio:1.25}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.folder b{padding:0;display:grid;place-items:center}
+.folder b svg{position:absolute;width:76%;height:100%;transform:rotate(-3deg)}
+.folder:nth-child(2) b svg{transform:rotate(-1deg)}
+.folder:nth-child(3) b svg{transform:rotate(-4deg)}
+.folder:focus-visible b{outline:none;background:#fff2cf}
+h1 svg{width:53%;top:79%;right:-10%;transform:rotate(-5deg)}
+@media(max-aspect-ratio:1/1){h1 svg{width:62%;top:90%;right:-3%}}
+
+.folder b .ink{display:block;position:absolute;top:51%;left:50%;width:92%;aspect-ratio:5.25;transform:translate(-50%,-50%) rotate(-2deg);background-size:100% auto;background-position:50% calc((var(--y) - 9.524%) * 1.2353);mix-blend-mode:multiply;pointer-events:none}
+.folder b .row0{mask-image:linear-gradient(to right,black 55%,transparent 55.4% 62%,black 62.4%)}
+html[lang=en] .folder b .row0{mask-image:linear-gradient(to right,black 57%,transparent 57.4% 63%,black 63.4%)}
+html[lang=es] .row0:before{content:'';position:absolute;left:82%;top:32%;width:3.6%;height:4%;border-radius:100%;background:#39133f;transform:rotate(-40deg);transform-origin:left}
+.folder b .row2{transform:translate(-50%,-50%) rotate(-3deg)}
+.folder b .row3{transform:translate(-50%,-50%) rotate(1deg)}
+@media(min-aspect-ratio:2/1){.folder b .ink{max-width:35svh}}
+
+#files .folder{top:calc(var(--n)*29%)}
+#files .folder .ink.word{aspect-ratio:7; background-position:50% var(--offset);width:94%}
+#files .folder:nth-child(3) b{left:5%}
+#files .folder:nth-child(2) .photo{left:47%}
+@media(max-aspect-ratio:1/1){#files .folder:nth-child(2) .photo{left:58%}}
+.muno{width:100%;color:#53152a}.stage{display:grid;place-items:center;overflow:hidden;user-select:none}.stage img{pointer-events:none}.intro{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:8vh}.muno h2{font-size:clamp(42px,6vw,112px);margin-top:22px}.muno p{font-size:clamp(18px,1.6vw,31px);max-width:60ch}.muno h3{font:normal clamp(27px,3vw,60px) Georgia}.sheet{overflow:auto;margin:28px 0 65px}.zoom,.zoom img{width:100%;display:block;cursor:zoom-in}.zoom.large{width:max(170%,1100px)}.zoom.large img{cursor:zoom-out}.muno small{font:15px Arial}.preview{background:#e8dcc5;padding:12% 5%;width:100%}@media(max-width:720px){.intro{display:block}.stage img{width:81%}}@media(prefers-reduced-motion:reduce){.fabric{transition:none}}
+body.showing header,body.showing #back{position:fixed;transform:none;z-index:30;top:0;left:0;width:100%;color:#fff7e8;mix-blend-mode:difference}
+body.showing header button:hover,body.showing #back:hover{color:white;text-decoration:underline}
+body.showing #back{top:14svh;left:3.2vw;width:auto}
+body.showing article{padding:0 0 8vh}
+body.showing #content{display:block;margin:0}
+.muno{padding:0 7%}
+.track{margin:0 -8.139535%;height:230svh;position:relative}
+.track .stage{position:sticky;top:0;height:100svh;width:100%;background:radial-gradient(ellipse at 42% 42%,#fffdf4,#e8d9bf);cursor:auto;isolation:isolate;touch-action:pan-y}
+.track .stage img{width:min(68%,950px);margin:0;filter:blur(calc(3px - 3px * var(--reveal,0)));opacity:calc(.68 + .32 * var(--reveal,0))}
+.veil,.stage:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage:after{content:'';opacity:calc(.24 - .24 * var(--reveal,0));background:repeating-linear-gradient(0deg,#26011555 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,transparent 0 2px,#ffedd240 2px 3px);mix-blend-mode:soft-light}
+#unveil{position:absolute;bottom:6%;color:white;mix-blend-mode:difference;padding:18px;font:12px Arial;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:720px){.track .stage img{width:85%}body.showing #back{top:16svh;left:5vw}}
+@media(prefers-reduced-motion:reduce){.track{height:100svh}}
+
+.muno .drawing{margin:0 0 clamp(32px,6vw,90px)}
+.drawing .sheet{margin:0}
+.drawing .caption{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #53152a55;padding:14px 0;font:clamp(17px,2vw,32px) Georgia}
+.drawing .caption small{font:12px Arial;letter-spacing:.06em}
+.muno details{margin:0 0 7vh;border-block:1px solid #53152a55}
+.muno summary{cursor:pointer;padding:20px 0;font:20px Georgia}
+.drawing .zoom:focus-visible{outline:2px solid #53152a;outline-offset:-3px}
+.muno .dossier{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:12px 0 20px}.muno .dossier a{font-size:15px;text-underline-offset:5px}.muno .dossier small{margin-right:auto}.muno .pdfview{display:block;width:100%;height:72svh;border:0;background:#f9f6ec;margin-bottom:32px}.muno .pdfview:not([src]){display:none}.muno .chapter{margin:clamp(54px,9vh,108px) 0 30px;padding:20px 0 0;border-top:1px solid #53152a66;font:normal clamp(30px,3.8vw,72px)/1.1 Georgia;letter-spacing:-.05em}
+.chapter span,.folio-copy small{font:12px Arial;letter-spacing:.13em;text-transform:uppercase}
+.chapter span{display:inline-block;margin-right:2vw;vertical-align:middle}
+.muno .folio{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:5vw;margin:4vh 0 7vh}
+.muno .folio-copy h4{font:normal clamp(24px,2.7vw,50px)/1.1 Georgia;letter-spacing:-.04em;margin:12px 0 20px}
+.muno .folio-copy p{font:clamp(16px,1.2vw,24px)/1.55 Georgia}
+.muno .folio-copy .slot{min-height:clamp(62px,10vh,135px);padding-top:12px;border-top:1px solid #53152a44}
+.muno .zoom{position:relative;display:grid;justify-items:center;align-items:center}
+.muno .zoom img{width:auto;height:auto;max-width:100%;max-height:58svh;object-fit:contain}
+.muno .zoom:after{content:'↗';position:absolute;right:9px;bottom:9px;border-radius:50%;background:#fffaf0;color:#521728;box-shadow:0 1px 5px #3002;width:34px;font:20px/34px Arial}
+.muno .zoom:hover:after{color:white;background:#53152a}
+.muno .sheet{margin:14px 0 25px}
+.muno .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw}
+.muno .pair h4{font:normal 22px Georgia;margin:15px 0}
+.muno .pair .zoom{aspect-ratio:1.88;background:#faf9f4}
+.muno .pair img{max-height:min(38svh,22vw)}
+.muno .placeholder{display:grid;place-items:center;aspect-ratio:1.95;background:#e8dfd1;color:#746457;outline:1px solid #73614642;outline-offset:-12px;font:italic clamp(40px,6vw,88px) Georgia}
+.muno .seat{background:#dbdcc9;color:#61674d}
+.muno .pdfview{height:60svh}
+#light{padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#f8f6ef;color:#521728}
+#light::backdrop{background:#241617cc}
+#light form{height:9%;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;font:16px Arial}
+#light button{padding:12px}
+#light img{display:block;width:96%;height:88%;margin:auto;object-fit:contain;cursor:zoom-out}
+body:has(#light[open]){overflow:hidden}
+@media(max-width:760px){.muno .folio,.muno .pair{grid-template-columns:1fr;gap:22px}.muno .pair img{max-height:46vw}.muno .folio-copy .slot{min-height:55px}.muno .folio{margin-bottom:45px}.muno .chapter{margin-top:48px}}
+
+.muno .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:3vw;margin:4vh 0 7vh}
+.muno .views h4{font:normal clamp(19px,1.6vw,28px) Georgia;margin:12px 0}
+.muno .views img{max-height:48svh}
+.muno .switches{display:flex;gap:1em;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.muno .switches button{font:14px Arial;padding:9px 0;border-bottom:1px solid transparent;opacity:.72}
+.muno .switches [aria-pressed=true]{border-color:currentColor;opacity:1}
+.muno .choices [hidden]{display:none}
+.muno .choices{min-width:0}
+.muno .choices img{max-height:51svh}
+@media(max-width:760px){.muno .views{grid-template-columns:1fr;gap:26px}}
+body.showing{background:#f4efe4}
+.muno{--wine:#682438;--leaf:#555835;--linen:#f4efe4;color:var(--wine)}
+.muno .chapter{color:var(--wine);border-color:#77795288}
+.muno .chapter span,.muno .folio-copy small,.muno .views h4,.muno .pair h4,.muno .switches button{color:var(--leaf)}
+.muno .folio-copy p{color:#38372b}
+.muno .folio-copy h4{color:var(--wine)}
+.muno .switches button[aria-pressed=true]{color:var(--wine);border-bottom:2px solid}
+.muno .folio-copy .slot{border-color:#74744a66}
+.muno details{border-color:#79784f80;color:var(--leaf)}
+.muno summary{padding:1.3em 0;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.muno summary::-webkit-details-marker{display:none}
+.muno summary:after{content:'+';font:28px Georgia;color:var(--wine)}
+.muno details[open] summary:after{content:'−'}
+.muno details[open] summary,.muno .dossier a{color:var(--wine)}
+.muno .band{margin:8vh -8.139535%;padding:6vh 8.139535%;background:#575a39;color:var(--linen)}
+.muno .band .chapter{margin-top:0;border-color:#ede4cf80}
+.muno .band .chapter,.muno .band h4,.muno .band .chapter span,.muno .band .folio-copy :is(p,h4,small){color:var(--linen)}
+.muno .brand-end{background:var(--wine);margin-bottom:4vh}
+.muno .brand-end .folio-copy small,.muno .band .chapter span{color:#e1d3b8}
+.muno .assembly{background:#e8dfcd;padding:clamp(16px,3vw,48px)}
+.muno .assembly .zoom img{mix-blend-mode:multiply;max-height:42svh}
+.muno .assembly .zoom{isolation:isolate;background:#e8dfcd}
+.muno .assembly .folio-copy h4{color:var(--leaf)}
+.muno .assembly p{margin-bottom:0}
+.muno .band .views:last-child{margin-bottom:0}
+.muno .link{color:var(--wine)}
+.muno .opening,.muno .plans{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;margin:10vh 0 7vh}
+.muno .opening h2{margin:0;text-wrap:balance;font-size:clamp(38px,5vw,86px)}
+.muno .opening p,.muno details p{font:clamp(17px,1.35vw,23px)/1.52 Georgia;max-width:65ch;color:#39362c}
+.muno .plans h4{font:normal 20px Georgia;margin:14px 0;color:var(--leaf)}
+.muno .plans>div+div img{max-height:26svh}
+.muno .folio{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+.muno .identity-logo{width:93%;margin:auto;filter:invert(94%) sepia(10%)}
+.muno .samples,.muno .samples summary,.muno .samples summary:after,.muno .samples[open] summary{color:var(--linen);border-color:#ffffff75}
+.muno .samples .zoom{margin-bottom:24px}
+.muno .folio-copy .slot{min-height:0}
+@media(max-width:800px){.muno .opening,.muno .plans,.muno .folio{grid-template-columns:1fr;gap:18px}.muno .plans>div+div img{max-height:42svh}}@media(min-width:801px){
+.muno .folio.reverse{grid-template-columns:1fr 1.32fr}
+.muno .folio.reverse>.folio-copy{grid-area:1/1}
+.muno .folio.reverse>:first-child{grid-area:1/2}
+}
+.muno .series{margin:0 0 9vh;border-top:1px solid #67683f75;padding-top:22px}
+.muno .series h4{font:normal clamp(23px,2.1vw,38px) Georgia;letter-spacing:-.03em;margin:0 0 22px}
+.muno .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 1.45vw}
+.muno .tile{text-align:left;display:flex;flex-direction:column;gap:10px;font:clamp(14px,1.08vw,19px)/1.35 Arial}
+.tile span:last-child:after{content:" ↗";color:#66673d}
+.muno .piece{display:block;width:100%;aspect-ratio:650/486;background-size:315.076923% auto;background-repeat:no-repeat;filter:contrast(1.22) brightness(.97) saturate(1.16)}
+.muno .piece.cinta{filter:contrast(1.2) brightness(.965) saturate(1.43) hue-rotate(7deg)}
+.muno .tile:hover{color:#555835;cursor:zoom-in}
+#models{padding:0;border:0;background:#f4efe4;color:#682438;width:min(94vw,105svh);max-height:96svh}
+#models::backdrop{background:#211015cd}
+#models .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px;font:16px Georgia}
+#models button{padding:9px;font-size:16px}
+#models .piece{width:min(100%,94svh);margin:auto;cursor:zoom-out}
+body:has(#models[open]){overflow:hidden}
+@media(max-width:680px){.muno .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.muno .tile{font-size:13px}#models .bar{font-size:14px;padding:7px}}
+.muno .piece.display{background-image:url(mim2.jpeg)}.muno .piece.cinta{background-image:url(mim3.jpeg)}/*Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:Poppins;font-style:normal;font-weight:100;font-display:swap;src:url(mim4.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:italic;font-weight:100;font-display:swap;src:url(mim5.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:200;font-display:swap;src:url(mim6.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:italic;font-weight:200;font-display:swap;src:url(mim7.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:300;font-display:swap;src:url(mim8.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:italic;font-weight:300;font-display:swap;src:url(mim9.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(mim10.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:italic;font-weight:400;font-display:swap;src:url(mim11.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(mim12.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:italic;font-weight:500;font-display:swap;src:url(mim13.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(mim14.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:italic;font-weight:600;font-display:swap;src:url(mim15.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(mim16.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:italic;font-weight:700;font-display:swap;src:url(mim17.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:800;font-display:swap;src:url(mim18.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:italic;font-weight:800;font-display:swap;src:url(mim19.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:900;font-display:swap;src:url(mim20.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:italic;font-weight:900;font-display:swap;src:url(mim21.woff2) format("woff2")}
+body,body *{font-family:Poppins,sans-serif!important}
+#brand{font-size:clamp(28px,2.4vw,48px);font-weight:600;letter-spacing:-.07em;text-transform:none}
+header nav,header aside{font-weight:500}
+main h1,html[lang=ca] main h1{font-size:min(19vw,31svh)!important;letter-spacing:-.085em;font-weight:500;line-height:1;transform:none;white-space:nowrap}
+html[lang=ca] main h1{font-size:min(17vw,30svh)!important}
+main h1 svg{top:78%;right:-3%;width:47%}
+#files .folder .photo,#files .clip{display:none}
+body h2,.muno .opening h2{font-weight:600;letter-spacing:-.06em;line-height:1.09}
+.muno .chapter{font-weight:600;letter-spacing:-.045em}
+.muno .folio-copy h4,.muno .series h4,.muno .plans h4,.muno summary{font-weight:500;letter-spacing:-.035em}
+.muno .folio-copy p,.muno .opening p,.muno details p{line-height:1.65;font-weight:400}
+.muno .folio-copy small,.muno .chapter span{font-weight:600;letter-spacing:.11em}
+.muno .opening p,.muno .assembly .folio-copy p{font-style:italic}
+.muno .folio.assembly,.muno .assembly .zoom{background:transparent;padding:0;isolation:auto}
+.muno .assembly .zoom img{mix-blend-mode:normal;width:100%;max-height:58svh}
+.muno .folio.assembly{display:flex;flex-direction:column;gap:3vh}
+.muno .assembly .folio-copy{width:min(100%,850px);text-align:center}
+.muno .assembly .folio-copy p{margin-inline:auto}
+.muno .folio.mood-layout{grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr);gap:3vw}
+.muno .mood-layout .zoom img{width:100%;max-height:73svh}
+.muno .zoom img.pending{visibility:hidden}
+.muno .zoom img.cut{filter:drop-shadow(0 6px 6px #24170c13)}
+@media(max-width:800px){.muno .folio.mood-layout{grid-template-columns:1fr}.muno .mood-layout .zoom img{max-height:58svh}.muno .opening h2{font-size:clamp(29px,8vw,48px)}nav button{font-size:14px}}
+@media(max-aspect-ratio:1/1){main h1 svg{top:94%;width:63%}main h1,html[lang=ca] main h1{margin-top:9svh}}
+
+.muno .plans .zoom{background:transparent}
+.muno .plans>div:first-child img,#light[data-plan="1"] img{clip-path:polygon(6.25% 7.68%,93.8% 7.68%,93.8% 92.52%,6.25% 92.52%,6.25% 60.68%,7.55% 60.68%,7.55% 46.36%,6.49% 46.36%,6.49% 45.6%,6.25% 45.6%)}
+.muno .plans>div:last-child .zoom:first-of-type img,#light[data-plan="2"] img{clip-path:inset(11.16% 3.74% 14.33% 3.74%)}
+.muno .plans>div:last-child .zoom:last-of-type img,#light[data-plan="3"] img{clip-path:inset(11.17% 6.44% 14.31% 6.44%)}
+#light[data-plan]{background:var(--linen,#f4efe4)}
+#light[data-plan] img{width:auto;height:auto;max-width:98vw;max-height:88dvh;position:absolute;inset:9dvh 0 0;margin:auto}
+
+.muno .zoom.axo-view img{width:auto;height:auto;max-width:100%;max-height:70svh;transform:none}.muno .zoom.axo-view{margin-block:2svh;background:transparent}#light[data-plan="0"] img{transform:none;max-height:87svh;max-width:96vw}
+body.coverOnly header #brand,body.coverOnly header nav{display:none}body.coverOnly header{justify-content:flex-end;background:none;border:0;box-shadow:none}body.coverOnly header aside{order:0;margin-left:auto;width:auto}#files .folder b svg.contactInk{width:82%;max-width:31svh;transform:rotate(-2deg)}</style><style>
+
+.wood .wh .lead{font:400 clamp(17px,1.4vw,25px)/1.55 Poppins,sans-serif;max-width:38ch;color:inherit;margin:2vw 0}
+.wood .wt:not(.end){align-items:center}
+.wood .topview{max-height:62svh;object-fit:contain;filter:brightness(.95) contrast(1.04) saturate(.91)}
+.wood .sideview{filter:brightness(1.05) contrast(.96) saturate(.94)}
+.wood .closeview{filter:brightness(.91) saturate(.84)}
+.wood .pair{row-gap:4vw}
+.wood .wc{gap:1.3vw}
+.wood .wc .step{margin:0;border:1px solid #f4efe48c;border-radius:50%;width:44px;height:44px;font:22px/1 Arial;padding:0}
+.wood .wc .step:hover{background:#f4efe4;color:#402e22}
+.wood .window:hover .rail:not(.still){animation-play-state:running}
+.wood .rail>div>div{min-width:0}
+.wood .rail small{white-space:nowrap}
+@media(max-width:540px){.wood .wc{gap:7px;padding-inline:4vw}.wood .wc span{font-size:11px}.wood .wc h3{font-size:18px}.wood .wc button{font-size:12px}.wood .wc .step{width:37px;height:37px}.wood .wh .lead{margin:5vw 0}}
+.wood{color:#402e22;font:16px Arial;overflow:hidden;text-align:left;background:#f4efe4}
+.wood .wh,.wood .wt{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;padding:9vw 8vw}
+.wood .wh{padding-top:max(23svh,10vw);padding-bottom:0}
+.wood img{display:block;width:100%;height:auto}
+.wood small{font:12px Arial;letter-spacing:.13em;text-transform:uppercase}
+.wood h2{font:normal 10vw/.85 Georgia;letter-spacing:-.075em;margin:4vw 0;color:inherit}
+.wood i{padding-left:12vw}
+.wood blockquote{margin:0;font:normal clamp(32px,3.8vw,82px)/1.07 Georgia;letter-spacing:-.045em}
+.wood .wt{align-items:start}
+.wood .wt p{font:normal clamp(17px,1.32vw,24px)/1.55 Arial;letter-spacing:-.015em;margin:0 0 1em;color:inherit;max-width:48ch}
+.wood .wc{display:flex;justify-content:space-between;align-items:center;padding:0 8vw 16px}
+.wood .wc button{font:14px Arial;border-bottom:1px solid;cursor:pointer}
+.wood .rail,.wood .rail>div{display:flex;width:max-content}
+.wood .rail img{width:auto;height:clamp(280px,35vw,620px);flex:none;margin-right:1vw}
+.wood .rail{animation:carve 148s linear infinite}
+.wood .window:hover .rail,.wood .rail.still{animation-play-state:paused}
+@keyframes carve{to{transform:translateX(-50%)}}
+@media(max-width:720px){.wood .wh,.wood .wt{grid-template-columns:1fr;padding:14vw 6vw}.wood .wh{padding-top:25svh;padding-bottom:0}.wood h2{font-size:21vw;margin:7vw 0}.wood .rail img{height:82vw;width:auto;margin-right:3vw}}
+
+#content .wood{--brown:#402e22;color:var(--brown);font-family:Poppins,sans-serif}
+.wood .wh{padding-bottom:7vw}
+.wood .wh img,.wood .pair img{max-height:64svh;object-fit:contain}
+.wood h2{font:500 8.6vw/.98 Poppins,sans-serif;letter-spacing:-.08em;margin:3vw 0}
+.wood .wb{display:flex;align-items:center;justify-content:flex-start;gap:3vw;background:var(--brown);color:#f4efe4;padding:clamp(24px,3vw,60px) 8vw}
+.wood .wb h3{margin:0;font:500 clamp(22px,3.2vw,68px)/1.15 Poppins,sans-serif;letter-spacing:-.045em;color:inherit}
+.wood .wb span{font-size:14px;letter-spacing:.08em}
+.wood .wc button{margin-left:auto;color:inherit;padding:5px 0}
+.wood .window{padding:5vw 0;overflow:hidden}
+.wood .wt{padding-block:6vw}
+.wood blockquote{font:500 clamp(27px,3vw,62px)/1.19 Poppins,sans-serif}
+.wood .wt p{font:400 clamp(16px,1.15vw,22px)/1.7 Poppins,sans-serif}
+.wood .end blockquote{order:2}
+.wood .pair{display:grid;grid-template-columns:1fr 1fr;gap:2vw;padding:0 8vw;align-items:center}
+.wood .wreturn{margin:4vw 8vw}
+.wood img[role]{cursor:zoom-in}
+.wood dialog{padding:0;border:0;background:transparent}
+.wood dialog::backdrop{background:#251a13ed}
+.wood dialog img{width:auto;max-width:92vw;max-height:86svh}
+.wood dialog button{position:absolute;top:10px;right:10px;border-radius:50%;background:#f4efe4;width:42px;height:42px;font-size:26px}
+@media(max-width:720px){.wood h2{font-size:19vw}.wood .wb{padding-inline:6vw;gap:5vw}.wood .pair{grid-template-columns:1fr;gap:5vw;padding-inline:6vw}.wood .wt,.wood .window{padding-block:11vw}.wood .wh{padding-bottom:11vw}.wood .rail img{height:min(75vw,53svh)}}
+</style>
+<style>#content .fd{width:84%;max-width:1440px;margin:auto;padding-top:23svh;color:#34342a;font-family:Poppins,sans-serif}
+.fd .fintro{position:relative;padding-bottom:5vh}
+.fd small,.fd summary,.fd button,.fd output{font:500 14px Poppins,sans-serif;letter-spacing:0;color:#505137}
+.fd small{font-size:13px;text-transform:uppercase;letter-spacing:.13em}
+.fd h2{font:600 min(16vw,270px)/1 Poppins,sans-serif;letter-spacing:-.08em;margin:1vh 0 3vh -.055em;color:#484934}
+.fd h3{font:500 clamp(32px,5vw,86px)/1.13 Poppins,sans-serif;letter-spacing:-.055em;margin:16px 0}
+.fd .fintro h3,.fd footer h3{font-size:clamp(23px,2.4vw,40px);max-width:35ch}
+.fd p{font:400 clamp(15px,1.15vw,19px)/1.7 Poppins,sans-serif;max-width:58ch;margin:1em 0}
+.fd .jump{display:flex;flex-wrap:wrap;gap:3vw;margin-top:3vh}
+.fd button{padding:9px 0;cursor:pointer}
+.fd button:hover{color:#932e36}
+.fd section,.fd footer{padding:6vh 0;border-top:1px solid #83836d;scroll-margin-top:18svh}
+.fd .frow{display:grid;grid-template-columns:36fr 56fr;align-items:center;gap:7%}
+.fd section:nth-child(even) .frow{grid-template-columns:56fr 36fr}
+.fd section:nth-child(even) .fphoto{grid-area:1/1}
+.fd .fphoto{position:relative;padding:0;cursor:zoom-in}
+.fd .fphoto:after{content:'↗';position:absolute;bottom:12px;right:12px;background:#faf5eb;border-radius:50%;width:40px;line-height:40px}
+.fd img,.fd canvas,.fd svg{display:block;width:100%;height:auto;object-fit:contain;max-height:62svh}
+.fd .foldstage{display:flex;align-items:center;gap:5%;margin:3vh 0}
+.fd canvas{width:50%;max-height:40svh}
+.fd .controls{display:flex;gap:12px;align-items:center;flex:1}
+.fd input{accent-color:#57583d;width:0;flex:1;cursor:pointer}
+.fd output{width:4ch}
+.fd summary{cursor:pointer;padding:15px 0;border-top:1px solid #99987d70}
+.fd dialog{background:transparent;border:none;padding:0}
+.fd dialog::backdrop{background:#211c16ee}
+.fd dialog img{max-width:92vw;max-height:86svh;width:auto}
+.fd dialog button{position:absolute;right:10px;top:10px;background:#f4efe4;border-radius:50%;width:42px;padding:0;font-size:26px}
+@media(max-width:850px){.fd .frow,.fd section:nth-child(even) .frow,.fd .foldstage{display:block}.fd canvas,.fd .fphoto{width:100%}.fd .controls{gap:7px}.fd button,.fd output{font-size:12px}.fd .jump{justify-content:space-between}.fd small{font-size:11px}}
+
+#content .fd{width:100%;max-width:none;--olive:#535126;--pad:max(8%,(100% - 1440px)/2);color:#35351c}
+.fd .fintro,.fd footer,.fd .frow,.fd .drawing{margin-inline:var(--pad)}
+.fd h2,.fd h4,.fd button,.fd small{color:var(--olive)}
+.fd section{border:0;padding:0;scroll-margin-top:0}
+.fd .olive{background:var(--olive);padding:4vh var(--pad);display:flex;align-items:baseline;justify-content:space-between;color:#faf5e8}
+.fd section:nth-child(2) .olive{background:#686435}
+.fd section:nth-child(3) .olive{background:#42421e}
+.fd .olive small,.fd .olive h3{color:inherit;margin:0}
+.fd .olive h3{font-size:clamp(42px,6.6vw,112px)}
+.fd .frow{padding-block:6vh}
+.fd .frow p{font-size:clamp(17px,1.55vw,26px);line-height:1.55}
+.fd .foldstage{display:block;background:#d9d7bb;margin:0;padding:4vh var(--pad)}
+.fd h4{font:500 clamp(21px,2.1vw,36px)/1.2 Poppins,sans-serif;letter-spacing:-.04em;margin:0}
+.fd .foldstage canvas{width:100%;height:auto;max-height:61svh;margin:auto}
+.fd .controls{max-width:880px;margin:auto;gap:clamp(8px,2vw,30px)}
+.fd .controls button:first-child{background:var(--olive);color:#fff9ed;padding:12px 18px;border-radius:32px}
+.fd input{accent-color:var(--olive)}
+.fd .drawing{padding:5vh 0;display:grid;grid-template-columns:1fr auto;align-items:center}
+.fd .plan{grid-column:1/-1;grid-row:2;margin:3vh auto 0;width:100%;max-width:1100px}
+.fd .drawing button{border-bottom:1px solid}
+.fd footer{padding:2vh 0}
+@media(max-width:650px){#content .fd{--pad:5%}.fd .drawing{display:block}.fd .controls button:first-child{padding:10px}.fd .olive{align-items:center}.fd .olive small{max-width:42%}.fd .foldstage canvas{width:110%;margin-left:-5%}.fd .plan{overflow:auto}.fd .plan svg{min-width:655px}.fd section{scroll-margin-top:13svh}}
+
+.wood .wcover{height:100svh;min-height:490px;background-size:cover;background-position:50% 54%;position:relative;display:flex;align-items:flex-end;padding:0 7vw 8svh;color:#fff9ed;isolation:isolate}
+.wood .wcover:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#170e08bb,transparent 82%),linear-gradient(0deg,#170d0877,transparent 60%)}
+#content .wood .wcover h2{width:max-content;margin:0 0 5svh;font:700 min(13.6vw,19svh)/.85 Poppins,sans-serif!important;letter-spacing:-.043em;color:inherit}
+.wood .wcover h2 span{display:block;text-align:right;line-height:.67;margin-right:-.45em}
+.wood .wcover em{font-size:clamp(16px,1.55vw,28px)}
+.wood .wcover small{display:block;margin-top:3svh;font:500 clamp(11px,.94vw,16px)/1.8 Poppins,sans-serif;letter-spacing:.045em}
+.wood .detail img{max-height:68svh;object-fit:contain}
+.wood .detail h4{font:600 clamp(28px,3vw,60px)/1.1 Poppins,sans-serif;margin:0 0 1em}
+.wood .detail.flip{padding-top:0}
+.wood .flip img{order:2}
+.wood blockquote.pull{padding:10vw 11vw 14vw;font-size:clamp(34px,5vw,100px);line-height:1.12;text-align:center;text-wrap:balance}
+.wood .last blockquote{max-width:21ch;text-wrap:balance;color:inherit}
+.wood .wc.wb{padding-block:14px}
+.wood .wc.wb small{color:inherit}
+@media(max-width:720px){#content .wood .wcover h2{font-size:min(20vw,17svh)!important}.wood .flip img{order:0}.wood .wcover:before{background:linear-gradient(0deg,#160b05ed,transparent 80%)}.wood .wcover{padding-bottom:6svh}.wood .wc.wb small{letter-spacing:0}}
+
+#content .wood .wcover{height:auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:21svh 7vw 8svh;background:#f4efe4;color:#402e22}
+#content .wood .wcover:before{display:none}
+#content .wood .wcover h2{font-size:min(9vw,132px)!important;margin-bottom:5vw}
+.wood .wcover>div{grid-area:1/1}
+#content .wood .wcover img,#content .wood .detail img{display:block;width:auto;max-width:100%;height:auto;max-height: min(64svh,560px);justify-self:center;object-fit:contain}
+#content .wood .wcover img,#content .wood .flip img{max-width:min(100%,390px);max-height:min(63svh,487px)}
+#content .wood .last{padding-block:8svh;background:#402e22;color:#f4efe4}
+#content .wood .last blockquote{font-size:clamp(24px,3vw,54px)}
+.wood .rail img{height:min(32vw,420px)}
+@media(max-width:720px){#content .wood .wcover{grid-template-columns:100%;padding:22svh 7vw 7vh;gap:6vw}#content .wood .last{padding-block:7vh}#content .wood .wcover h2{font-size:18vw!important;margin-bottom:9vw}.wood .rail img{height:min(73vw,380px)}}
+#content .wood .wt.detail{background:#402e22;color:#f4efe4}#content .wood .wt.detail :is(h4,p){color:inherit}</style>
+<style>@media(max-width:600px){header aside button{min-width:36px;min-height:40px}header aside{gap:4px}header nav button{min-height:36px}body.showing #back{top:14svh}#files .folder b{width:53%;max-width:76vw}#files .folder .ink,#files .folder b svg.contactInk{max-width:42vw}.wood .wc .step{min-width:40px;min-height:40px}.fd .plan svg{min-width:0}.fd .controls button{min-height:42px}.fd .controls{gap:5px}.fd .controls button:first-child{padding:9px 7px}article .link{min-height:44px}}</style><style>
+#content .aboutMim{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);gap:7vw;align-items:start;max-width:1390px;margin:auto;padding-block:2vh 6vh}
+.aboutMim h2{font:600 clamp(54px,7vw,110px)/1 Poppins,sans-serif;letter-spacing:-.07em;margin:0 0 3vh}
+.aboutMim blockquote{margin:0;color:#626432;font:italic 500 clamp(26px,2.65vw,44px)/1.23 Poppins,sans-serif;letter-spacing:-.035em;max-width:22ch;text-wrap:balance}
+#content .aboutMim p{font:400 clamp(16px,1.15vw,20px)/1.65 Poppins,sans-serif;max-width:60ch;margin:0 0 1.2em;letter-spacing:-.012em}
+#content .aboutMim button{font:500 19px Poppins,sans-serif;border-bottom:1px solid;padding:9px 0}
+@media(max-width:850px){#content .aboutMim{grid-template-columns:100%;gap:34px;padding-top:0}}
+</style><style>.bioLinks{display:flex;flex-wrap:wrap;gap:8px 28px}.contactLinks{display:grid;justify-items:start;margin-top:24px}#content .contactLinks a{font:500 clamp(15px,1.4vw,21px)/1.45 Poppins,sans-serif;overflow-wrap:anywhere;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;padding:12px 0}</style><style>
+#files .folder b svg.contactInk{width:84%;max-width:35svh;mix-blend-mode:multiply;transform:rotate(-2deg)}
+#files .folder b svg.contactInk svg{position:static;transform:none}
+#content .archiveMim{max-width:1500px;margin:auto;width:100%}
+.archiveMim h2{font:600 clamp(48px,6.4vw,108px)/1.08 Poppins,sans-serif;letter-spacing:-.065em;margin:0 0 6vh}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5vw}
+#content .fileMim{--paper:#b9d1df;--angle:-4deg;display:flex;position:relative;flex-direction:column;text-align:left;isolation:isolate;color:#2d211b;font:400 clamp(14px,1.08vw,19px)/1.45 Poppins,sans-serif;min-width:0}
+#content .fileMim:nth-child(2){--paper:#b6b77c;--angle:3deg}
+#content .fileMim:nth-child(3){--paper:#eaa4a1;--angle:-3deg}
+.fileMim img{display:block;width:82%;aspect-ratio:1.43;object-fit:cover;margin:0 auto -12%;border-radius:5px;box-shadow:0 4px 12px #29160227;transform:rotate(var(--angle));transition:transform .35s ease}
+.fileMim:first-child img{object-position:center 76%}
+.fileMim:last-child img{object-position:center top}
+.fileMim:is(:hover,:focus-visible) img{transform:translateY(-8%) rotate(0deg)}
+.frontMim{position:relative;display:block;width:100%;flex:1;background:linear-gradient(165deg,#fff1,transparent 60%),var(--paper);border-radius:0 12px 12px 12px;box-shadow:0 5px 12px #311b111c;padding:1.65em 7% 1.8em}
+.frontMim:before{content:'';position:absolute;bottom:calc(100% - 1px);left:0;width:54%;height:2em;border-radius:12px 10px 0 0;background:var(--paper);clip-path:polygon(0 0,94% 0,100% 100%,0 100%)}
+.frontMim small{position:absolute;left:7%;top:-2.1em;font-size:.72em;letter-spacing:.07em;text-transform:uppercase;font-weight:500}
+.frontMim strong{display:flex;justify-content:space-between;align-items:center;font-size:1.68em;letter-spacing:-.05em;line-height:1.1;margin-bottom:.5em}
+.frontMim strong span{font-size:.8em;font-weight:400}
+@media(max-width:950px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:55px 4vw}}
+@media(max-width:640px){.shelf{grid-template-columns:1fr;max-width:400px;margin:auto}.archiveMim h2{margin-bottom:44px}#files .folder b svg.contactInk{max-width:42vw}}
+</style><style>
+header #brand .newMim{display:block;width:clamp(74px,7vw,114px);height:auto}
+main h1 svg.newMim{width:19%;top:99%;right:1%;transform:none;color:#381e37}
+#files .folder b svg.contactInk{width:66%;max-width:25svh;transform:rotate(-3deg)}
+#files .folder b svg.contactInk svg{mix-blend-mode:multiply}
+#content .reach{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6vw;margin:7svh auto;width:100%;max-width:1320px}
+.reach h2{font:600 clamp(50px,6.6vw,112px)/1.07 Poppins,sans-serif;letter-spacing:-.07em;margin:0 0 18px}
+.reach p{font:400 clamp(17px,1.55vw,25px)/1.5 Poppins,sans-serif;margin:0}
+#content .reach a{display:flex;align-items:center;gap:clamp(14px,1.6vw,30px);text-decoration:none;padding:clamp(22px,3vw,48px) 0;font:400 clamp(15px,1.28vw,22px)/1.5 Poppins,sans-serif;letter-spacing:-.02em}
+.reach a+a{border-top:1px solid #402e2244}
+.reach strong,.reach small{display:block}
+.reach strong{font-size:1.16em}
+.reach small{margin-top:.4em;color:#674c40;font-size:.86em}
+.reach i{display:grid;place-items:center;flex:none;width:clamp(58px,6vw,96px);aspect-ratio:1;background:#b9d1df;border-radius:50%;font:600 clamp(20px,2vw,34px) Poppins,sans-serif}
+.reach a+a i{background:#eaa4a1;border-radius:25%}
+.reach .newMim{width:73%}
+.reach a:hover small{text-decoration:underline}
+@media(max-width:850px){#content .reach{grid-template-columns:100%;margin:3svh 0;gap:4vh}.reach a span{overflow-wrap:anywhere;min-width:0}main h1 svg.newMim{top:105%;width:24%}}
+</style><body><header><button id="brand" aria-label="mim"><svg class="newMim" role="img" aria-label="mim" viewBox="18 10 814.4 299" fill="currentColor"><path d="M18 309V105.6H98V133C109 116 130 104 157 104Q200 104 222.5 140.5C237 119 259 104 290 104C340 104 371.3 136 371.3 190V309H291.3V201C291.3 184 281 173.5 263 173.5S234.8 184 234.8 201V309H154.7V201C154.7 184 144 173.5 126 173.5S98 184 98 201V309Z"/><g transform="translate(461 0)"><path d="M18 309V105.6H98V133C109 116 130 104 157 104Q200 104 222.5 140.5C237 119 259 104 290 104C340 104 371.3 136 371.3 190V309H291.3V201C291.3 184 281 173.5 263 173.5S234.8 184 234.8 201V309H154.7V201C154.7 184 144 173.5 126 173.5S98 184 98 201V309Z"/></g><path d="M384 105.6H464V309H384Z"/><ellipse cx="424.2" cy="50" rx="46.1" ry="39.9"/></svg></button><nav><button id="work"></button><button id="bio"></button><button id="contact"></button></nav><aside><button lang="ca" aria-label="Català">CA</button><button lang="es" aria-label="Castellano">ES</button><button lang="en" aria-label="English">EN</button></aside></header>
+<style>main h1,html[lang=ca] main h1{width:max-content;margin:4svh auto 0;padding:0 .075em 0 0;font:900 min(18vw,25svh)/.85 Poppins,sans-serif;font-size:min(18vw,25svh)!important;letter-spacing:-.072em;color:#241610}
+main .claim{display:block;text-align:right;font:300 .402em/.95 Poppins,sans-serif;letter-spacing:-.069em;margin-top:-.04em}
+main .claim em{font-weight:700;font-style:italic;letter-spacing:-.06em}
+@media(max-aspect-ratio:1/1){main h1,html[lang=ca] main h1{margin-top:max(5svh,18svh - 11vw);font-size:min(19.5vw,25svh)!important}}</style><main><h1><span id="coverTitle">Portfolio</span> <span class="claim" lang="ca">fet amb <em>mim</em></span></h1><section id="files"></section></main>
+<article hidden><button id="back"></button><div id="content"></div></article>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter></svg><script>const inkAssets={"es":"mim22.png","ca":"mim23.png","en":"mim24.png"};function contactInk(lang){
+let x=0
+function piece(start,end,baseline,dy){
+const width=end-start
+const out='<svg x="'+x+'" y="0" style="width:'+width+'px;height:120px" width="'+width+'" height="120" viewBox="'+start+' '+(baseline-78-dy)+' '+width+' 120" overflow="hidden"><image href="'+(start===599?'mim23.png':'mim25.png')+'" width="1000" height="1000"/></svg>'
+x+=width-5
+return out
+}
+const strokes=piece(108,399,274,0)+piece(611,696,274,0)+piece(599,703,408,-1)+piece(521,lang==='ca'?758:682,106,5)+(lang==='es'?piece(232,311,273,8):'')
+return '<svg class="contactInk" aria-hidden="true" viewBox="0 0 '+x+' 120">'+strokes+'</svg>'
+}
+function pen(text,i){if(i===2)return contactInk(language);
+if(i>0){
+const center=[136,344,541,728,922,1124][2*langs.indexOf(language)+i-1]
+return '<span aria-hidden="true" class="ink word row'+i+'" style="--offset:'+((center/1254-1/14)*700/6)+'%;background-image:url(mim25.png)"></span>'
+}
+const y=({ca:[15,38.5,64,84],es:[15,38.5,64,84],en:[15,40,65,84]})[language][i]
+return '<span aria-hidden="true" class="ink row'+i+'" style="--y:'+y+'%;background-image:url('+inkAssets[language]+')"></span>'
+}
+const $=s=>document.querySelector(s), langs=['ca','es','en'], buttons=[...document.querySelectorAll('aside button')]
+const copy=[
+['Projectes','Sobre mi','Contacte','Mobiliari','Espais','Esbossos','Enrere','Imatge de mostra','Soc la Mireia. Dissenyo objectes, mobles i espais. M’interessa com una corba, una textura o un canvi de llum poden transformar un gest quotidià.','Un moble de fusta de línies corbes. El ritme de les portes dona continuïtat al frontal.','Un showroom modular on les cortines permeten canviar el recorregut i la manera d’exposar les peces.','Cafeteria','Un interior en tons rosats. La llum dels tres finestrals i la il·luminació càlida del vespre donen dues lectures de l’espai.','Del primer traç a les vistes tècniques. Estudis de proporció, volum i obertura de les portes.','Tens un projecte al cap? Parlem-ne.','','Portafolis'],
+['Proyectos','Sobre mí','Contacto','Mobiliario','Espacios','Bocetos','Volver','Imagen de muestra','Soy Mireia. Diseño objetos, muebles y espacios. Me interesa cómo una curva, una textura o un cambio de luz pueden transformar un gesto cotidiano.','Un mueble de madera de líneas curvas. El ritmo de las puertas da continuidad al frontal.','Un showroom modular donde las cortinas permiten cambiar el recorrido y la forma de exponer las piezas.','Cafetería','Un interior en tonos rosados. La luz de los tres ventanales y la iluminación cálida de la noche dan dos lecturas del espacio.','Del primer trazo a las vistas técnicas. Estudios de proporción, volumen y apertura de las puertas.','¿Tienes un proyecto en mente? Hablemos.','','Portfolio'],
+['Projects','About me','Contact','Furniture','Spaces','Sketches','Back','Sample image','I’m Mireia. I design objects, furniture and spaces. I’m interested in how a curve, a texture or a change in light can transform an everyday gesture.','A wooden cabinet with a curved silhouette. The rhythm of the doors creates a continuous front.','A modular showroom where curtains shape the visitor’s path and frame the pieces on display.','Café','A café in shades of pink. Daylight from three large windows gives way to warm evening light, changing the atmosphere of the space.','From the first pencil marks to technical drawings. Studies of proportion, volume and the swing of the doors.','Have a project in mind? Let’s talk.','','Portfolio']]
+let language=localStorage.getItem('language')||'es'
+const labels=['about','projects','contact'],positions=['0 0','100% 0','0 100%','100% 100%']
+const decor=[['#a1a360',3,71,-5,'0 15%'],['#b9d1df',9,39,4,'100% 21%'],['#eaa4a1',6,40,2,'100% 79%']]
+const sections=[
+['Producte','Interiors','Conceptes','Idees que es van quedar en un primer esbós, proves de forma i propostes que encara no he desenvolupat.'],
+['Producto','Interiores','Conceptos','Ideas que se quedaron en un primer boceto, pruebas de forma y propuestas que todavía no he desarrollado.'],
+['Product','Interiors','Concepts','Ideas that stayed on the sketchbook page, studies of form and proposals I haven’t developed further.']]
+copy.forEach((t,i)=>{[t[3],t[4],t[5],t[13]]=sections[i]})
+const showroomText=[
+['Showroom modular','Arrossega la cortina','Tanca la cortina','Tres ambients en 80 m²','En un espai de 8 × 10 m, les cortines dibuixen tres àmbits expositius. Un raïl continu connecta A i C. A la zona B, una corba en forma de S permet obrir o recollir el teixit per canviar el recorregut.','Els expositors queden dins de cada ambient. A fora, els seients CINTA ofereixen una pausa entre peces.','Planta general','Identitat i cartells','Els semicercles del logotip es repeteixen i es desplacen en sis cartells. A la recepció, la marca en marfil destaca sobre una cortina fixa de color bordeus.','Amplia','Redueix','Torna a Interiors','Cartell'],
+['Showroom modular','Arrastra la cortina','Cerrar la cortina','Tres ambientes en 80 m²','En un espacio de 8 × 10 m, las cortinas dibujan tres ámbitos expositivos. Un raíl continuo conecta A y C. En la zona B, una curva en forma de S permite desplegar o recoger la tela para cambiar el recorrido.','Los expositores quedan dentro de cada ambiente. Fuera, los asientos CINTA ofrecen una pausa entre piezas.','Planta general','Identidad y cartelería','Los semicírculos del logotipo se repiten y se desplazan en seis carteles. En recepción, la marca en marfil destaca sobre una cortina fija de color burdeos.','Ampliar','Reducir','Volver a Interiores','Cartel'],
+['Modular showroom','Drag the curtain','Close the curtain','Three settings in 80 m²','Curtains divide an 8 × 10 m space into three display areas. A continuous track links A and C. In area B, the fabric follows an S-shaped curve, changing the route as it opens and closes.','The displays sit inside each area. Outside, CINTA seats give visitors a place to pause between pieces.','Floor plan','Identity and posters','The logo’s semicircles repeat and shift across six posters. At reception, the ivory wordmark stands out against a fixed burgundy curtain.','Zoom in','Zoom out','Back to Interiors','Poster']]
+let releaseDrape=()=>{}
+function drape(){
+const track=$('.track'), stage=$('.stage'), canvas=$('.veil'),ctx=canvas.getContext('2d'),hint=$('#unveil')
+const motion=matchMedia('(prefers-reduced-motion: reduce)'), abort=new AbortController()
+const listen=(o,k,f)=>o.addEventListener(k,f,{passive:true,signal:abort.signal})
+let frame=0,last=0,w,h,pixels,profile,progress=0,energy=0,px,span
+let N,load,bend,tail
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b))
+function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
+function resize(){
+w=canvas.width=clamp(Math.round(stage.clientWidth*1.35),480,1920)
+h=canvas.height=120
+pixels=ctx.createImageData(w,h)
+span=Math.max(1,track.offsetHeight-stage.offsetHeight)
+const folds=clamp(stage.clientWidth/94,7,23)
+N=Math.round(folds);load=new Float32Array(N+1);bend=load.slice();tail=load.slice();px=null;profile=new Float32Array(4097*4)
+for(let i=0;i<=4096;i++){
+const u=i/4096,a=6.283185*folds*u+.43*Math.sin(29*u)+.25*Math.sin(58*u)
+const z=Math.cos(a)+.21*Math.sin(2*a+.5)+.1*Math.sin(3*a)+.14*Math.sin(23*u)
+const slope=-Math.sin(a)+.42*Math.cos(2*a+.5)+.3*Math.cos(3*a)
+const light=clamp(.42+.24*z-.28*slope+.08*Math.sin(11*u)+.12*Math.exp(-20*(slope+.55)**2)*Math.max(0,z))
+profile[i*4]=43+104*light
+profile[i*4+1]=3+36*light
+profile[i*4+2]=20+42*light
+profile[i*4+3]=clamp(225-48*light+16*Math.abs(slope)+4*Math.sin(i*1.8),158,252)
+}
+schedule()
+}
+// A passing hand loads vertical folds. The rail stays pinned, the hem follows slowly.
+function disturb(e){
+const rect=stage.getBoundingClientRect(),x=e.clientX/rect.width,y=clamp((e.clientY-rect.top)/rect.height)
+const edge=progress*progress*(3-2*progress)
+if(px!=null&&!motion.matches&&edge<.97&&x>=edge){
+const delta=clamp((x-px)*rect.width,-48,48)
+const pitch=rect.width*(1-edge)/N
+const center=(x-edge)/(1-edge)*N
+for(let i=0;i<=N;i++){
+const d=Math.abs(i-center)
+if(d>1.8)continue
+const weight=.5+.5*Math.cos(Math.PI*d/1.8)
+const limit=Math.min(12,pitch*.14)
+load[i]=clamp(load[i]+delta*.33*weight*(.5+.5*y),-limit,limit)
+}
+schedule()
+}
+px=x
+}
+function simulate(dt){
+energy=0
+for(let i=0;i<=N;i++){
+const smooth=.8*load[i]+.1*(load[i-1]||0)+.1*(load[i+1]||0)
+bend[i]+=(smooth-bend[i])*(1-Math.exp(-dt*.26))
+tail[i]+=(bend[i]-tail[i])*(1-Math.exp(-dt*.12))
+load[i]*=Math.exp(-dt*.115)
+energy=Math.max(energy,Math.abs(bend[i]),Math.abs(tail[i]),Math.abs(load[i]))
+}
+}
+
+function draw(now){
+frame=0
+const dt=clamp((now-last)/16.67,.2,1.3);last=now
+const distance=-track.getBoundingClientRect().top;const s=clamp(distance/span)
+progress=motion.matches?1:clamp(s/.94)
+simulate(dt)
+if(energy<=.018||progress===1||motion.matches){load.fill(0);bend.fill(0);tail.fill(0)}
+const p=progress*progress*(3-2*progress),data=pixels.data
+stage.style.setProperty('--reveal',p)
+hint.textContent=(p>.98?['Veure el projecte','Ver el proyecto','View project']:['Desplaça’t per obrir','Desplázate para abrir','Scroll to open'])[langs.indexOf(language)]+' ↓'
+const viewWidth=stage.clientWidth
+const left=p*1.01-.014*(1-p)
+data.fill(0)
+if(p<1)for(let y=0;y<h;y++){
+const t=y/h
+const hem=left+(1-p)*(.003*Math.sin(t*5)*t)-.075*p*(1-p)*t*t
+const base=Math.max(0,Math.ceil(hem*w)),width=1-hem
+const shine=1-.14*t*t+.06*Math.sin(t*4)
+for(let x=base;x<w;x++){
+const u=clamp((x/w-hem)/width,0,.999999),b=u*N,k=Math.floor(b),g=b-k
+const blend=g*g*(3-2*g)
+const upper=bend[k]+(bend[k+1]-bend[k])*blend
+const lower=tail[k]+(tail[k+1]-tail[k])*blend
+const sway=t*((1-t)*upper*1.6+t*lower)/viewWidth
+const v=clamp(u-sway+.004*t*Math.sin(36*u+3*t)+.009*t*t*Math.sin(15*u+t)+.008*p*Math.sin(9*u))
+const idx=(v*4096|0)*4,d=(y*w+x)*4
+const edge=x-base,stitch=edge<3?-.32:edge<6?.12:0
+const gain=(shine+stitch)*(1-.28*p)
+data[d]=profile[idx]*gain;data[d+1]=profile[idx+1]*gain;data[d+2]=profile[idx+2]*gain
+data[d+3]=profile[idx+3]+p*33+(edge<9?15:0)
+}
+}
+ctx.putImageData(pixels,0,0)
+if(energy>.018&&p<1&&!motion.matches)schedule()
+}
+hint.onclick=()=>window.scrollBy({top:track.getBoundingClientRect().top+(progress>=.99?track.offsetHeight:span),behavior:motion.matches?'instant':'smooth'})
+listen(window,'scroll',schedule);listen(window,'resize',resize);listen(stage,'pointermove',disturb)
+listen(stage,'pointerleave',()=>{px=null});listen(motion,'change',resize)
+resize();cancelAnimationFrame(frame);draw(performance.now())
+releaseDrape=()=>{abort.abort();cancelAnimationFrame(frame)}
+}
+
+let pdfURL
+function munoPDF(){return "mim68.pdf"}
+let furnitureURL
+function getFurniture(){return "mim69.pdf"}
+const cutouts=new Map()
+function integrate(img,kind){
+const board=kind==='mood'
+img.closest('.folio').classList.add(board?'mood-layout':'assembly')
+img.classList.add('pending')
+if(!cutouts.has(kind)){
+const source=new Image()
+source.src=img.src
+cutouts.set(kind,source.decode().then(()=>{
+const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+const x0=board?438:104,y0=board?40:23
+const w=canvas.width=board?1018:1840,h=canvas.height=board?976:906
+ctx.drawImage(source,-x0,-y0)
+const pixels=ctx.getImageData(0,0,w,h),a=pixels.data
+for(let i=0;i<a.length;i+=4){
+const n=i/4,x=x0+n%w,y=y0+Math.floor(n/w)
+if(board&&((x>=457&&x<642&&y>=598&&y<692)||(x>=740&&x<924&&y>=300&&y<392)||(x>=1234&&x<1418&&y>=322&&y<415)))continue
+const white=Math.min(a[i],a[i+1],a[i+2])
+if(white<=246)continue
+const alpha=(255-white)/9
+a[i+3]*=alpha
+if(alpha)for(let k=i;k<i+3;k++)a[k]=255-(255-a[k])/alpha
+}
+ctx.putImageData(pixels,0,0)
+return canvas.toDataURL()
+}))
+}
+cutouts.get(kind).then(src=>{img.src=src;img.classList.add('cut')}).catch(()=>cutouts.delete(kind)).finally(()=>img.classList.remove('pending'))
+}
+
+function showroom(){
+const guide=[
+['El conjunt','Mobiliari adaptatiu','El taulell ONA marca el punt d’acollida. Els expositors es poden apilar o disposar en angle, mentre que les butaques CINTA es combinen en línia o cara a cara.','Plànols i axonometries del mobiliari','9 pàgines','Recepció · Butaques · Expositors · Cadira de treball · Catifes i estora'],
+['El conjunto','Mobiliario adaptativo','El mostrador ONA señala el punto de acogida. Los expositores se pueden apilar o disponer en ángulo, mientras que las butacas CINTA se combinan en línea o frente a frente.','Planos y axonometrías del mobiliario','9 páginas','Recepción · Butacas · Expositores · Silla de trabajo · Alfombras y felpudo'],
+['Overview','Adaptable furniture','The ONA counter marks the reception area. Display units stack or form corners, while CINTA seats can be arranged in a row or facing each other.','Furniture drawings and axonometric views','9 pages','Reception · Seating · Displays · Task chair · Rugs and entrance mat']
+][langs.indexOf(language)]
+const docs=[['Documentació arquitectònica','Obre el PDF','Descarrega','6 pàgines'],['Documentación arquitectónica','Abrir PDF','Descargar','6 páginas'],['Architectural documentation','Open PDF','Download','6 pages']][langs.indexOf(language)]
+
+const m=showroomText[langs.indexOf(language)]
+const drawings=[['Axonometria','Planta il·lustrada','Secció A','Secció B','Planta tècnica'],['Axonometría','Planta ilustrada','Sección A','Sección B','Planta técnica'],['Axonometric view','Illustrated plan','Section A','Section B','Technical plan']][langs.indexOf(language)]
+const plates=["mim26.svg","mim27.png","mim28.png","mim29.png"]
+
+const v=[
+['L’espai','Materials i textures','Mobiliari modular','Expositors modulars','Butaques modulars','Origen del disseny','Desenvolupament tècnic','Identitat visual i marca','Tanca','','Distribució i recorregut'],
+['El espacio','Materiales y texturas','Mobiliario modular','Expositores modulares','Butacas modulares','Origen del diseño','Desarrollo técnico','Identidad visual y branding','Cerrar','','Distribución y recorrido'],
+['The space','Materials and textures','Modular furniture','Modular displays','Modular armchairs','Design origins','Technical development','Visual identity and branding','Close','','Layout and circulation']
+][langs.indexOf(language)]
+const chapter=(n,label)=>'<h3 class="chapter"><span>0'+n+'</span>'+label+'</h3>'
+const pic=(src,title)=>'<button class="zoom"><img loading="lazy" decoding="async" src="'+src+'" alt="'+title+'"></button>'
+const seriesText={
+es:['Expositores · Piezas y configuraciones','CINTA · Dos módulos, seis configuraciones','Anterior','Siguiente','Peana baja|Pedestal|Mesa de exposición|Estantería|Plataforma|Expositor escalonado|Bandeja y soportes|Despiece y montaje|Familia de alturas','Butaca y puf independientes|Sofá de dos plazas|Sofá de tres plazas|Isla de doble cara|Chaise longue|Área de conversación'],
+ca:['Expositors · Peces i configuracions','CINTA · Dos mòduls, sis configuracions','Anterior','Següent','Peanya baixa|Pedestal|Taula d’exposició|Prestatgeria|Plataforma|Expositor esglaonat|Safata i suports|Especejament i muntatge|Família d’alçades','Butaca i puf independents|Sofà de dues places|Sofà de tres places|Illa de doble cara|Chaise longue|Zona de conversa'],
+en:['Displays · Parts and configurations','CINTA · Two modules, six configurations','Previous','Next','Low plinth|Pedestal|Display table|Shelving unit|Platform|Stepped display|Tray and supports|Exploded view and assembly|Height range','Separate armchair and pouffe|Two-seat sofa|Three-seat sofa|Double-sided island|Chaise longue|Conversation area']
+}[language]
+const sets=[seriesText[4].split('|'),seriesText[5].split('|')]
+function piece(group,index){
+const x=[27,699,1371][index%3],y=[168,727,1286][Math.floor(index/3)]
+return '<span aria-hidden="true" class="piece '+(group?'cinta':'display')+'" style="background-position:'+x/1398*100+'% '+y/((group?1291:1849)-486)*100+'%"></span>'
+}
+function series(group){
+return '<section class="series"><h4>'+seriesText[group]+'</h4><div class="tiles">'+sets[group].map((name,i)=>'<button class="tile" data-group="'+group+'" data-index="'+i+'" aria-haspopup="dialog">'+piece(group,i)+'<span>'+name+'</span></button>').join('')+'</div></section>'
+}
+
+let rowNumber=0
+const part=(img,tag,title,body)=>(rowNumber++%2?'<div class="folio reverse">':'<div class="folio">')+img+'<div class="folio-copy"><small>'+tag+'</small><h4>'+title+'</h4>'+body+'</div></div>'
+const photos=["mim30.jpeg","mim31.jpeg","mim32.jpeg","mim33.jpeg","mim34.jpeg","mim35.jpeg","mim36.jpeg","mim37.jpeg","mim38.jpeg"]
+const names=[
+['Raïls i il·luminació','Butaca modular CINTA','Cartell suspès','Cortines recollides i desplegades','Recepció','Vista general','En vertical','En angle','Escalonat','Com canvia el recorregut','Amb les cortines recollides, la mirada travessa la sala. Quan es despleguen, cada grup de peces té el seu propi espai.'],
+['Raíles e iluminación','Butaca modular CINTA','Cartel suspendido','Cortinas recogidas y desplegadas','Recepción','Vista general','En vertical','En ángulo','Escalonado','Cómo cambia el recorrido','Con las cortinas recogidas, la mirada atraviesa la sala. Al desplegarlas, cada grupo de piezas tiene su propio espacio.'],
+['Tracks and lighting','CINTA modular armchair','Hanging poster','Curtains open and closed','Reception','Overview','Vertical','Angled','Stepped','How the route changes','With the curtains drawn back, visitors can see across the room. Closing them gives each group of objects its own space.']
+][langs.indexOf(language)]
+const shot=i=>pic(photos[i],names[i])
+const duo=items=>'<div class="views">'+items.map(([name,image])=>'<div><h4>'+name+'</h4>'+image+'</div>').join('')+'</div>'
+const gallery='<div class="choices">'+[6,7,8].map(i=>'<div class="variant" '+(i===6?'':'hidden')+'>'+shot(i)+'</div>').join('')+'<div class="switches">'+[6,7,8].map(i=>'<button aria-pressed="'+(i===6)+'">'+names[i]+'</button>').join('')+'</div></div>'
+const c={"es":["MUNO — Un espacio, muchas formas.","MUNO es un showroom de diseño concebido como un espacio en constante transformación. Un proyecto que explora la modularidad, la flexibilidad y la relación entre el objeto y su entorno a través del interiorismo, el diseño de mobiliario y la identidad visual.","Concepto espacial","El proyecto parte de una arquitectura que no pretende ser estática, sino adaptarse a diferentes necesidades expositivas. En una superficie de 80 m², las cortinas sustituyen las divisiones rígidas y generan tres ambientes conectados entre sí, permitiendo modificar la percepción, la privacidad y el recorrido del visitante.","Distribución y recorrido","La distribución se construye a partir de formas curvas que suavizan las transiciones entre ambientes. Cada configuración propone una manera diferente de recorrer el showroom, alternando espacios abiertos, zonas de exposición y puntos de descanso.","Un espacio en movimiento","Mediante un sistema de raíles y cortinas móviles, MUNO puede transformarse sin alterar su arquitectura. El tejido actúa como un límite flexible que permite unir, separar o reinterpretar los ambientes según las necesidades de cada exposición.","Las plantas, secciones y axonometrías permiten comprender la relación entre la arquitectura, los elementos móviles y el mobiliario, así como las distintas posibilidades de configuración del espacio.","Materialidad","La selección de materiales nace del contraste entre lo industrial y lo sensorial. El aluminio satinado y el microcemento aportan neutralidad y continuidad, mientras que los textiles, las cortinas y las alfombras introducen calidez, movimiento y profundidad.","La combinación de tonos arena, verde oliva y burdeos construye una atmósfera de carácter contemporáneo, íntimo y sofisticado.","Los raíles forman parte del lenguaje arquitectónico del proyecto. Su geometría acompaña las curvas de las cortinas y permite modificar la iluminación expositiva, adaptándola a las distintas disposiciones del mobiliario y del espacio.","El mobiliario comparte la filosofía del espacio: transformar sin sustituir. Las piezas se conciben como elementos versátiles capaces de generar múltiples composiciones, manteniendo una coherencia formal y material entre ellas.","El sistema nace de la búsqueda de una pieza expositiva capaz de multiplicar sus posibilidades a partir de una geometría sencilla. La repetición, la superposición y la combinación de módulos permiten crear diferentes alturas, volúmenes y composiciones.","A partir de una retícula de 600 mm, el sistema se compone de tres elementos básicos de aluminio: una bandeja estructural y dos soportes de diferente altura. Su combinación permite configurar peanas, pedestales, mesas de exposición, estanterías y estructuras escalonadas.","CINTA explora la continuidad de una superficie que se curva para definir el asiento y el respaldo. Su diseño combina la rigidez de una envolvente metálica con la suavidad del tapizado, generando una pieza de líneas fluidas y carácter escultórico.","El sistema se compone de dos módulos independientes: una butaca y un puf. Ambos comparten dimensiones y criterios constructivos que permiten generar composiciones individuales, lineales o enfrentadas, adaptándose a diferentes situaciones de uso.","ONA · Mostrador de recepción","ONA traslada el lenguaje curvo del showroom a una pieza de mobiliario funcional. Su envolvente de aluminio dibuja una onda que diferencia las alturas y funciones del mostrador, integrando la atención al visitante, el espacio de trabajo y la exposición de publicaciones en un mismo volumen.","El desarrollo técnico reúne las vistas ortogonales, dimensiones, axonometrías y posibles configuraciones de las piezas que forman parte del showroom.","Una identidad que se transforma","La identidad visual de MUNO nace del mismo principio que define su arquitectura: la modularidad. A través de la repetición, la rotación y la combinación de formas semicirculares, se construye un lenguaje gráfico flexible que establece un diálogo directo con el espacio.","Sistema gráfico y cartelería","Los elementos del logotipo se convierten en módulos gráficos capaces de generar distintas composiciones. La cartelería funciona como una extensión de la identidad, trasladando su geometría, ritmo y color al interior del showroom.","Identidad aplicada al espacio","La marca se integra en la arquitectura mediante la cartelería suspendida, los textiles y el uso de la paleta cromática. De esta manera, la identidad visual deja de ser un elemento independiente para convertirse en parte de la experiencia espacial."],"ca":["MUNO — Un espai, moltes formes.","MUNO és un showroom de disseny concebut com un espai en transformació constant. El projecte explora la modularitat, la flexibilitat i la relació entre l’objecte i el seu entorn a través de l’interiorisme, el disseny de mobiliari i la identitat visual.","Concepte espacial","El projecte parteix d’una arquitectura pensada per adaptar-se a diferents necessitats expositives. En una superfície de 80 m², les cortines substitueixen les divisions rígides i generen tres ambients connectats entre si. Això permet modificar la percepció de l’espai, la privacitat i el recorregut del visitant.","Distribució i recorregut","La distribució es construeix a partir de formes corbes que suavitzen les transicions entre ambients. Cada configuració proposa una manera diferent de recórrer el showroom, alternant espais oberts, zones d’exposició i punts de descans.","Un espai en moviment","Un sistema de raïls i cortines mòbils permet transformar MUNO sense alterar-ne l’arquitectura. El teixit actua com un límit flexible que permet unir, separar o reinterpretar els ambients segons les necessitats de cada exposició.","Les plantes, les seccions i les axonometries permeten entendre la relació entre l’arquitectura, els elements mòbils i el mobiliari, així com les diferents possibilitats de configuració de l’espai.","Materialitat","La selecció de materials neix del contrast entre el caràcter industrial i l’experiència sensorial. L’alumini setinat i el microciment aporten neutralitat i continuïtat, mentre que els tèxtils, les cortines i les catifes hi introdueixen calidesa, moviment i profunditat.","La combinació de tons sorra, verd oliva i bordeus crea una atmosfera contemporània, íntima i sofisticada.","Els raïls formen part del llenguatge arquitectònic del projecte. La seva geometria acompanya les corbes de les cortines i permet adaptar la il·luminació expositiva a les diferents disposicions del mobiliari i de l’espai.","El mobiliari comparteix la filosofia de l’espai, transformar sense substituir. Les peces són versàtils i permeten crear múltiples composicions tot mantenint la coherència formal i material del conjunt.","El sistema neix de la recerca d’una peça expositiva que multipliqui les seves possibilitats a partir d’una geometria senzilla. La repetició, la superposició i la combinació de mòduls permeten crear diferents alçades, volums i composicions.","El sistema parteix d’una retícula de 600 mm i consta de tres elements bàsics d’alumini, una safata estructural i dos suports d’alçades diferents. Combinant-los es poden crear peanyes, pedestals, taules d’exposició, prestatgeries i estructures esglaonades.","CINTA explora la continuïtat d’una superfície que es corba per definir el seient i el respatller. El disseny combina la rigidesa d’un embolcall metàl·lic amb la suavitat de l’entapissat per crear una peça de línies fluides i caràcter escultòric.","El sistema consta de dos mòduls independents, una butaca i un puf. Comparteixen dimensions i criteris constructius que permeten crear composicions individuals, lineals o enfrontades, adaptades a diferents situacions d’ús.","ONA · Taulell de recepció","ONA trasllada el llenguatge corb del showroom a una peça de mobiliari funcional. L’embolcall d’alumini dibuixa una ona que diferencia les alçades i les funcions del taulell i integra l’atenció al visitant, l’espai de treball i l’exposició de publicacions en un sol volum.","El desenvolupament tècnic recull les vistes ortogonals, les dimensions, les axonometries i les possibles configuracions de les peces del showroom.","Una identitat que es transforma","La identitat visual de MUNO neix del mateix principi que defineix la seva arquitectura, la modularitat. La repetició, la rotació i la combinació de formes semicirculars construeixen un llenguatge gràfic flexible que dialoga directament amb l’espai.","Sistema gràfic i cartelleria","Els elements del logotip es converteixen en mòduls gràfics que permeten generar diferents composicions. La cartelleria estén la identitat a l’interior del showroom a través de la geometria, el ritme i el color.","Identitat aplicada a l’espai","La marca s’integra en l’arquitectura a través dels cartells suspesos, els tèxtils i la paleta cromàtica. Així, la identitat visual passa a formar part de l’experiència de l’espai."],"en":["MUNO — One space, many forms.","MUNO is a design showroom conceived as a space in constant transformation. Through interior design, furniture and visual identity, the project explores modularity, flexibility and the relationship between objects and their surroundings.","Spatial concept","The architecture adapts to changing exhibition needs. Across 80 m², curtains replace rigid partitions to create three interconnected settings. Moving the curtains changes how visitors perceive the space, how much privacy each area offers and how people move through it.","Layout and circulation","Curves soften the transitions between settings. Each layout offers a different route through the showroom, alternating open spaces, display areas and places to rest.","A space in motion","Tracks and movable curtains allow MUNO to change without altering its architecture. Fabric acts as a flexible boundary, bringing areas together, separating them or giving them a new purpose for each exhibition.","Plans, sections and axonometric drawings show how the architecture, movable elements and furniture relate to one another and how the space can be configured.","Materiality","The material palette explores the contrast between industrial finishes and tactile qualities. Satin aluminium and microcement provide a neutral, continuous backdrop, while textiles, curtains and rugs add warmth, movement and depth.","Sand, olive green and burgundy give the showroom a contemporary, intimate and refined atmosphere.","The tracks form part of the architecture. Their geometry follows the curves of the curtains, allowing the exhibition lighting to adapt to different furniture arrangements and spatial layouts.","The furniture follows the same principle as the space. Each piece can change its role without being replaced. The pieces work in many configurations while sharing a consistent approach to form and materials.","The aim was to create a display unit with many possible uses from a simple geometry. Repeating, stacking and combining modules creates different heights, volumes and compositions.","Built on a 600 mm grid, the system uses three aluminium components, a structural tray and two supports of different heights. Together they form plinths, pedestals, display tables, shelving and stepped structures.","CINTA explores how a continuous surface can curve to form a seat and backrest. A rigid metal shell contrasts with soft upholstery, giving the piece flowing lines and a sculptural quality.","The system consists of two independent modules, an armchair and a pouffe. Shared dimensions and construction details allow the units to stand alone, form rows or face each other to suit different uses.","ONA · Reception desk","ONA translates the curves of the showroom into a functional piece of furniture. Its aluminium shell forms a wave that sets out different counter heights and functions, bringing visitor reception, a workspace and a display for publications into a single volume.","The technical drawings include orthographic views, dimensions, axonometric drawings and possible configurations for the showroom furniture.","An identity in motion","Modularity shapes both MUNO’s architecture and its visual identity. Repeating, rotating and combining semicircles creates a flexible graphic language that echoes the space.","Graphic system and posters","Elements of the logo become graphic modules that can be arranged in different compositions. The posters bring the geometry, rhythm and colour of the visual identity into the showroom.","Identity in the space","Suspended posters, textiles and the colour palette integrate the brand into the architecture. The visual identity becomes part of the way visitors experience the space."]}[language]
+const para=i=>'<p>'+c[i]+'</p>'
+const technical=i=>[0,1].map(j=>'<div class="slot"><small>'+v[5+j]+'</small>'+para(i+j)+'</div>').join('')
+
+
+
+$('#content').innerHTML=`<section class="muno"><div class="track"><div class="stage"><img src="mim39.svg" alt="MUNO showroom"><canvas class="veil" aria-hidden="true"></canvas><button id="unveil"></button></div></div>
+<div class="opening"><h2>${c[0]}</h2>${para(1)}</div>
+${chapter(1,v[0])}
+${part(shot(5),"MUNO / 80 m²",c[2],para(3))}
+${part(pic(plates[0],drawings[0]),drawings[0],c[4],para(5))}
+${part(shot(3),names[3],c[6],para(7))}
+<div class="plans"><div><h4>${drawings[1]}</h4>${pic(plates[1],drawings[1])}</div><div>${[2,3].map(i=>"<h4>"+drawings[i]+"</h4>"+pic(plates[i],drawings[i])).join("")}</div></div>
+<details><summary>${docs[0]}</summary>${para(8)}<div class="dossier"><small>MUNO　/　PDF · ${docs[3]} · 9,5 MB</small><a target="_blank" rel="noopener">${docs[1]} ↗</a><a download="MUNO_Representacion_arquitectonica_v04.pdf">${docs[2]} ↓</a></div><iframe class="pdfview" title="${docs[0]} · MUNO"></iframe><small>${drawings[4]}</small><div class="sheet"><button class="zoom"><img src="mim40.svg" alt="${m[6]}"></button></div></details>
+<section class="band">${chapter(2,v[1])}
+${part(pic("mim41.png","Moodboard · MUNO"),"Moodboard",c[9],para(10)+para(11))}
+${part(shot(0),"MUNO / 02",names[0],para(12))}
+
+</section>
+${chapter(3,v[2])}
+${part(pic("mim42.png",guide[1]),guide[0],guide[1],para(13)).replace('class="folio reverse"','class="folio assembly"')}
+${part(gallery,'03 / A',v[3],technical(14))}${series(0)}
+${part(shot(1),'03 / B','CINTA · '+v[4],technical(16))}${series(1)}
+${part(shot(4),'03 / C',c[18],para(19))}
+<details id="furniture-doc"><summary>${guide[3]}</summary>${para(20)}<div class="dossier"><small>MUNO / PDF · ${guide[4]} · 9 MB</small><a target="_blank" rel="noopener">${docs[1]} ↗</a><a download="MUNO_Mobiliario_completo_planos_y_axonometria.pdf">${docs[2]} ↓</a></div><iframe class="pdfview" title="${guide[3]} · MUNO"></iframe></details>
+<section class="band brand-end">${chapter(4,v[7])}
+${part('<img class="identity-logo" src="mim39.svg" alt="MUNO showroom">','MUNO',c[21],para(22))}
+${part(pic("mim43.svg",m[12]+" A — F"),"MUNO / A — F",c[23],para(24))}
+${part(shot(2),names[2],c[25],para(26))}
+
+</section><dialog id="models" aria-label="MUNO"><div class="bar"><output aria-live="polite"></output><button class="close">${v[8]} ×</button></div><div class="slide"></div><div class="bar"><button class="prev">← ${seriesText[2]}</button><button class="next">${seriesText[3]} →</button></div></dialog><dialog id="light"><form method="dialog"><span></span><button>${v[8]} ×</button></form><img alt=""></dialog>
+<button class="link" data-to="interiors">← ${m[11]}</button></section>`
+drape()
+document.querySelectorAll('.muno details').forEach(panel=>{
+panel.ontoggle=()=>{
+if(!panel.open)return
+const url=panel.id==='furniture-doc'?getFurniture():munoPDF()
+panel.querySelectorAll('.dossier a').forEach(a=>a.href=url)
+const viewer=panel.querySelector('iframe')
+if(!viewer.hasAttribute('src'))viewer.src=url+'#view=FitH'
+}
+})
+const switches=document.querySelectorAll('.switches button'),variants=document.querySelectorAll('.variant')
+switches.forEach((b,i)=>b.onclick=()=>{switches.forEach((item,j)=>{item.setAttribute('aria-pressed',String(i===j));variants[j].hidden=i!==j})})
+const viewer=$('#models')
+let group,index
+function showModel(step){
+const items=sets[group]
+index=(index+step+items.length)%items.length
+viewer.querySelector('output').textContent=(index+1)+' / '+items.length+' · '+items[index]
+viewer.querySelector('.slide').innerHTML=piece(group,index)
+}
+document.querySelectorAll('.tile').forEach(button=>button.onclick=()=>{
+group=Number(button.dataset.group);index=Number(button.dataset.index);showModel(0);viewer.showModal()
+})
+viewer.querySelector('.close').onclick=viewer.querySelector('.slide').onclick=()=>viewer.close()
+viewer.querySelector('.prev').onclick=()=>showModel(-1)
+viewer.querySelector('.next').onclick=()=>showModel(1)
+viewer.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showModel(e.key==='ArrowRight'?1:-1)}}
+
+integrate($('.band .folio .zoom img'),'mood')
+integrate($('.assembly .zoom img'),'furniture')
+const light=$('#light'),large=light.querySelector('img')
+large.onclick=()=>light.close()
+document.querySelectorAll('.zoom').forEach(b=>{
+const img=b.querySelector('img')
+if(img.getAttribute('src')===plates[0])b.classList.add('axo-view');b.title=m[9];b.setAttribute('aria-label',m[9]+' · '+img.alt)
+b.onclick=()=>{const plan=plates.indexOf(img.getAttribute('src'));if(plan>=0)light.dataset.plan=plan;else delete light.dataset.plan;large.src=img.src;large.alt=img.alt;light.querySelector('span').textContent=img.alt;light.showModal()}
+})
+}
+
+function wooden(){
+const photos=["mim44.jpeg","mim45.jpeg","mim46.jpeg"]
+const u={"ca":"Bol i safata de fusta tallats a mà.|Disseny de producte · Artesania|Optativa de Talla de Fusta · ESDAPC|El concepte|Dues peces, dues maneres de treballar la mateixa matèria.|Wooden Set és un conjunt de fusta de pi que vaig dissenyar a l’optativa de Talla de Fusta de l’ESDAPC. Volia explorar com una mateixa eina, la gúbia, em permetia donar forma a un volum i dibuixar sobre una superfície.|El bol circular descansa a un extrem de la safata rectangular. A l’altre, queda una superfície lliure que convida a passar-hi la mà.|La textura i la forma|El bol|Vaig anar buidant el bloc fins a obtenir una corba contínua entre el fons i les parets. Amb l’escofina i el paper de vidre vaig afinar la vora i suavitzar l’interior. Volia que, en agafar el bol, sorprengués la lleugeresa de la peça.|La safata|Vaig tallar petites incisions amb la gúbia, filera a filera. La llum lateral fa visibles les diferències de profunditat entre els solcs. El relleu s’interromp allà on recolza el bol i, quan l’aixeques, encara en pots veure la silueta.|En una peça, les marques de l’eina desapareixen. En l’altra, es converteixen en la seva identitat.|El procés|De la matèria a l’objecte.|Vaig començar amb un bloc de fusta massissa de pi. Primer vaig buidar l’interior del bol i després en vaig retallar el contorn. Entre passada i passada, comprovava amb els dits el gruix de la paret i ajustava la pressió de l’eina segons la direcció de la fibra.|Amb el bol ja polit, en vaig marcar la base sobre la safata. Aquesta línia em va servir de guia per tallar el relleu abans de donar l’acabat a les dues peces.|Reflexió personal|El valor del temps|Aquest ha estat un dels projectes que més he gaudit de tota la carrera. Acostumada a treballar davant d’una pantalla i amb terminis ajustats, ha estat un gust poder dedicar tantes hores al taller.|Recordo sobretot el temps que vaig dedicar a la vora del bol. Després de cada passada, deixava el paper de vidre i hi passava el dit. De vegades notava una petita irregularitat que a simple vista em passava desapercebuda.|Aprendre a decidir quines irregularitats volia conservar i quan calia aturar-me és el que m’emporto del taller. M’agradaria continuar dissenyant així, a prop del material i dels ritmes de l’ofici.|Hi ha peces que recordo pel resultat. Aquesta la recordaré per totes les hores que vaig gaudir fent-la.","es":"Bol y bandeja de madera tallados a mano.|Diseño de producto · Artesanía|Optativa de Talla de Fusta · ESDAPC|El concepto|Dos piezas, dos maneras de trabajar la misma materia.|Wooden Set es un conjunto de madera de pino que diseñé en la optativa de Talla de Fusta de ESDAPC. Quería explorar cómo una misma herramienta, la gubia, me permitía dar forma a un volumen y dibujar sobre una superficie.|El bol circular descansa en un extremo de la bandeja rectangular. En el otro queda una superficie libre que invita a pasar la mano.|La textura y la forma|El bol|Fui vaciando el bloque hasta conseguir una curva continua entre el fondo y las paredes. Con la escofina y el papel de lija afiné el borde y suavicé el interior. Quería que, al coger el bol, sorprendiera su ligereza.|La bandeja|Tallé pequeñas incisiones con la gubia, hilera a hilera. La luz lateral revela las diferencias de profundidad entre los surcos. El relieve se interrumpe donde se apoya el bol y, al levantarlo, todavía se distingue su silueta.|En una pieza, las marcas de la herramienta desaparecen. En la otra, se convierten en su identidad.|El proceso|De la materia al objeto.|Partí de un bloque de madera maciza de pino. Primero vacié el interior del bol y después recorté el contorno. Entre pasadas, comprobaba con los dedos el grosor de la pared y ajustaba la presión de la herramienta según la dirección de la fibra.|Con el bol ya pulido, marqué su base sobre la bandeja. Esa línea me sirvió de guía para tallar el relieve antes de dar el acabado a las dos piezas.|Reflexión personal|El valor del tiempo|Este ha sido uno de los proyectos que más he disfrutado de toda la carrera. Acostumbrada a trabajar delante de una pantalla y con plazos ajustados, ha sido un gusto poder dedicar tantas horas al taller.|Recuerdo especialmente el tiempo que dediqué al borde del bol. Después de cada pasada, dejaba la lija y recorría el borde con el dedo. A veces notaba una pequeña irregularidad que a simple vista me había pasado desapercibida.|Me llevo del taller haber aprendido a decidir qué irregularidades quería conservar y cuándo parar. Me gustaría seguir diseñando así, cerca del material y de los ritmos del oficio.|Hay piezas que recuerdo por el resultado. Esta la recordaré por todas las horas que disfruté haciéndola.","en":"Hand-carved wooden bowl and tray.|Product design · Craft|Woodcarving elective · ESDAPC|Concept|Two pieces, two ways of working with the same material.|I designed Wooden Set in pine during the Talla de Fusta woodcarving elective at ESDAPC. I wanted to explore how a gouge could both shape a volume and draw on a surface.|The round bowl rests at one end of the rectangular tray. At the other, an open expanse invites you to run your hand over it.|Texture and form|The bowl|I hollowed out the block until the base curved smoothly into the walls. With a rasp and sandpaper, I refined the rim and smoothed the inside. I wanted the bowl to feel surprisingly light when picked up.|The tray|I carved small incisions with a gouge, row by row. Light from the side reveals the varying depths of the cuts. The relief stops where the bowl rests, leaving its outline visible when you lift it away.|On one piece, the tool marks disappear. On the other, they become its identity.|Process|From material to object.|I started with a solid block of pine. I hollowed out the bowl before cutting its outer profile. Between passes, I checked the wall thickness with my fingers and adjusted the pressure of the tool to follow the grain.|Once I had sanded the bowl, I traced its base on the tray. This line guided me as I carved the relief before finishing both pieces.|Personal reflection|The value of time|This was one of the projects I enjoyed most during my degree. After working at a screen to tight deadlines, it was a pleasure to spend so many hours in the workshop.|I remember the time I spent on the rim of the bowl. After each pass, I put down the sandpaper and ran a finger along the edge. Sometimes I felt a tiny uneven spot I had missed by eye.|The workshop taught me to decide which irregularities to keep and when to stop. I’d like to keep designing this way, close to the material and at the pace of the craft.|Some pieces I remember for the result. I’ll remember this one for all the hours I enjoyed making it."}[language].split("|"),t=({ca:{9:"Pausa",10:"Continua",12:"Foto anterior",13:"Foto següent"},es:{9:"Pausar",10:"Continuar",12:"Foto anterior",13:"Foto siguiente"},en:{9:"Pause",10:"Resume",12:"Previous photo",13:"Next photo"}})[language]
+const processPhotos=["mim47.jpeg","mim48.jpeg","mim49.jpeg","mim50.jpeg","mim51.jpeg","mim52.jpeg","mim53.jpeg","mim54.jpeg","mim55.jpeg","mim56.jpeg","mim57.jpeg","mim58.jpeg","mim59.jpeg","mim60.jpeg","mim61.jpeg","mim62.jpeg","mim63.jpeg"]
+const list=processPhotos.length?processPhotos:[photos[1],photos[0],photos[2]]
+const phases={ca:['Preparació del bloc','Buidatge amb gúbia','Raspat i poliment','Tall del contorn','Perfil del bol','Tall de la safata','Base del bol','Traçat de la safata','Talla del relleu','Acabat de la safata','Acabat del conjunt'],es:['Preparación del bloque','Vaciado con gubia','Escofinado y lijado','Corte del contorno','Perfil del bol','Corte de la bandeja','Base del bol','Trazado de la bandeja','Talla del relieve','Acabado de la bandeja','Acabado del conjunto'],en:['Preparing the block','Hollowing with a gouge','Rasping and sanding','Cutting the outline','Bowl profile','Cutting the tray','Bowl base','Marking the tray','Carving the relief','Tray finish','Finishing both pieces']}[language]
+const label=i=>String(i+1).padStart(2,'0')+' / '+phases[[0,0,1,1,2,2,2,3,3,4,4,5,6,7,8,9,10][i]]
+const strip=list.map((src,i)=>'<div style="flex:none"><img src="'+src+'" alt="'+label(i)+'"><small style="display:block;margin-top:12px;font-size:11px;letter-spacing:.06em">'+label(i)+'</small></div>').join('')
+const root=document.querySelector('#content')
+root.innerHTML=`<section class="wood"><div class="wcover" ><img src="${photos[2]}" alt="${u[0]}"><div><h2 aria-label="Wooden Set">Wooden<span>set</span></h2><em>${u[0]}</em><small>${u[1]}<br>${u[2]}</small></div></div>
+<div class="wb"><span>02</span><h3>${u[3]}</h3></div><div class="wt"><blockquote>${u[4]}</blockquote><div><p>${u[5]}</p><p>${u[6]}</p></div></div>
+<div class="wb"><span>03</span><h3>${u[7]}</h3></div><div class="wt detail"><img src="mim64.jpeg" alt="${u[8]}"><div><h4>${u[8]}</h4><p>${u[9]}</p></div></div>
+<div class="wt detail flip"><img src="${photos[1]}" alt="${u[10]}"><div><h4>${u[10]}</h4><p>${u[11]}</p></div></div>
+<blockquote class="pull">${u[12]}</blockquote>
+<div class="wb"><span>05</span><h3>${u[13]}</h3></div><div class="wt"><blockquote>${u[14]}</blockquote><div><p>${u[15]}</p><p>${u[16]}</p></div></div>
+<div class="wc wb"><small>01 — 17</small><button type="button">${t[9]}</button><button class="step" aria-label="${t[12]}">←</button><button class="step" aria-label="${t[13]}">→</button></div><div class="window"><div class="rail"><div>${strip}</div><div aria-hidden="true">${strip}</div></div></div>
+
+<div class="wb"><span>06</span><h3>${u[17]}</h3></div><div class="wt"><blockquote>${u[18]}</blockquote><div><p>${u[19]}</p><p>${u[20]}</p><p>${u[21]}</p></div></div>
+<div class="wcover last" ><img src="${photos[0]}" alt="${u[0]}"><blockquote>${u[22]}</blockquote></div><button class="wreturn" data-to="projects">← ${copy[langs.indexOf(language)][0]}</button><dialog><button aria-label="${({ca:"Tanca",es:"Cerrar",en:"Close"})[language]}">×</button><img alt=""></dialog></section>`
+const btn=root.querySelector('.wc button'),rail=root.querySelector('.rail')
+function pause(on){rail.classList.toggle('still',on);btn.textContent=t[on?10:9]}
+pause(matchMedia('(prefers-reduced-motion: reduce)').matches)
+const dialog=root.querySelector('dialog'),large=dialog.querySelector('img')
+let resume=false
+const steps=root.querySelectorAll('.step')
+function advance(dir){
+ const animation=rail.getAnimations()[0]
+ if(!animation)return
+ const group=rail.firstElementChild, width=group.getBoundingClientRect().width
+ if(!width)return
+ const duration=animation.effect.getTiming().duration
+ const x=(animation.currentTime%duration)/duration*width
+ const offsets=Array.from(group.children,item=>item.getBoundingClientRect().left-group.getBoundingClientRect().left)
+ const target=dir>0?(offsets.find(v=>v>x+4)??0):(offsets.reverse().find(v=>v<x-Math.min(120,(offsets[0]||width)/20))??offsets[0])
+ animation.currentTime=target/width*duration
+}
+steps.forEach((s,i)=>s.onclick=()=>advance(i?1:-1))
+root.querySelector('.wc').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1)}}
+dialog.onclick=()=>dialog.close()
+dialog.onclose=()=>{if(resume)pause(false)}
+root.querySelectorAll('.wood img:not(dialog img)').forEach(img=>{
+ img.tabIndex=img.closest('[aria-hidden]')?-1:0
+ img.setAttribute('role','button')
+ img.onclick=()=>{resume=!rail.classList.contains('still');pause(true);large.style.filter=getComputedStyle(img).filter;large.src=img.src;large.alt=img.alt;dialog.showModal()}
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
+})
+btn.onclick=()=>pause(!rail.classList.contains('still'))
+}
+
+function folded(){
+const T={"es":"Mesa auxiliar y revistero|Una sola chapa. Cinco pliegues.|¿Cuánto hay que doblar una chapa para convertirla en una mesa con revistero? En estas tres piezas, la posición y el ángulo de los pliegues definen la base, el tablero y el hueco para la lectura.|El vuelo|La chapa sube desde la base, se hunde en una V y vuelve a extenderse en horizontal. Ese cambio de dirección deja la revista a la vista y el tablero en voladizo.|El interior|Dos laterales rectos y un plano superior dibujan un volumen compacto. En el interior, la chapa vuelve sobre sí misma en diagonal y forma el revistero.|El desnivel|Un pliegue bajo el tablero recoge la revista. En la base, la chapa se separa del suelo y vuelve a apoyarse más adelante, creando una segunda superficie inclinada.|Reproducir|Pausa|Perfil|Volumen|Plegado|Perfil y desarrollo|Guardar plano SVG|DESARROLLO SIN ESCALA|Ejes de plegado|||Ampliar|Cerrar|Producto","ca":"Taula auxiliar i revister|Una sola xapa. Cinc plecs.|Quant cal plegar una xapa per convertir-la en una taula amb revister? En aquestes tres peces, la posició i l’angle dels plecs defineixen la base, el sobre i l’espai per a la lectura.|El vol|La xapa puja des de la base, baixa en forma de V i torna a estendre’s en horitzontal. Aquest canvi de direcció deixa la revista a la vista i el sobre en voladís.|L’interior|Dos laterals rectes i un pla superior dibuixen un volum compacte. A l’interior, la xapa es plega sobre si mateixa en diagonal i forma el revister.|El desnivell|Un plec sota el sobre acull la revista. A la base, la xapa s’aixeca del terra i torna a recolzar-s’hi més endavant, creant una segona superfície inclinada.|Reprodueix|Pausa|Perfil|Volum|Plegat|Perfil i desenvolupament|Desa el plànol SVG|DESENVOLUPAMENT SENSE ESCALA|Eixos de plegat|||Amplia|Tanca|Producte","en":"Side table and magazine rack|One sheet of metal. Five folds.|How many folds turn a sheet of metal into a side table with a magazine rack? In these three pieces, the position and angle of each fold shape the base, the top and the space for reading material.|The cantilever|The sheet rises from the base, dips into a V and stretches out horizontally again. This change in direction keeps the magazine in view and leaves the top cantilevered.|The interior|Two straight sides and a horizontal top outline a compact volume. Inside, the sheet folds back diagonally to form the magazine rack.|The offset|A fold beneath the top holds the magazine. At the base, the sheet lifts off the floor before touching down again to create a second sloping surface.|Play|Pause|Profile|Volume|Folding|Profile and flat pattern|Save SVG drawing|FLAT PATTERN · NOT TO SCALE|Bend axes|||Enlarge|Close|Product"}[language].split('|'),images=["mim65.png","mim66.png","mim67.png"],root=$('#content')
+root.innerHTML='<div class="fd"><div class="fintro"><small>'+T[22]+' &nbsp; / &nbsp; '+T[0]+'</small><h2>FOLDED</h2><h3>'+T[1]+'</h3><p>'+T[2]+'</p><div class="jump"></div></div><div id="pieces"></div><footer><button data-to="projects">← '+copy[langs.indexOf(language)][0]+'</button></footer><dialog><button aria-label="'+T[21]+'">×</button><img></dialog></div>'
+const pieces=root.querySelector('#pieces'),dlg=root.querySelector('dialog')
+dlg.onclick=()=>dlg.close()
+
+const data=[
+['Vola','El vuelo','La chapa sube desde la base, se hunde en una V y vuelve a extenderse en horizontal. Ese cambio de dirección deja la revista a la vista y el tablero en voladizo.',[[1150,925],[1150,973],[663,973],[663,373],[929,627],[1065,395],[1390,395]],[16,16,16,38,12],16,'De9qzO9iCfz'],
+['Blocco','El interior','Dos laterales rectos y un plano superior dibujan un volumen compacto. En el interior, la chapa vuelve sobre sí misma en diagonal y forma el revistero.',[[1246,1062],[1246,305],[801,305],[801,1069],[1172,681],[864,681],[864,392]],[10,10,7,9,26],20,'De9qwZWiG-M'],
+['Scala','El desnivel','Un pliegue bajo el tablero recoge la revista. En la base, la chapa se separa del suelo y vuelve a apoyarse más adelante, creando una segunda superficie inclinada.',[[783,1050],[933,935],[1264,1052],[1264,314],[834,314],[1036,678],[1171,576]],[14,14,12,12,14],20,'De9qsKoiK8N']]
+const {sin,cos,atan2,hypot,min,max,tan,abs,PI}=Math
+function model(P,R){
+let a=[],l=[],d=[0],trim=[0],parts=[]
+for(let i=1;i<P.length;i++){let x=P[i][0]-P[i-1][0],y=P[i][1]-P[i-1][1];a.push(atan2(y,x));l.push(hypot(x,y));if(i>1){let u=a[i-1]-a[i-2];d.push(atan2(sin(u),cos(u)));trim.push(R[i-2]*abs(tan(d[i-1]/2)))}}
+trim.push(0)
+for(let i=0;i<6;i++){if(i)parts.push([abs(d[i])*R[i-1],d[i],i]);parts.push([l[i]-trim[i]-trim[i+1],0,0])}
+function shape(t){
+const anchor=P[0][0]===783?3:1
+function progress(j){
+let start=[0,.27,.39,.2,.1,0][j]
+if(anchor===3)start=[0,0,.14,.39,.39,0][j]
+let u=min(1,max(0,(t-start)/(.61)))
+return u*u*(3-2*u)}
+let x=0,y=0,b=a[anchor],q=[[0,0]]
+for(let j=1;j<=anchor;j++)b-=d[j]*progress(j)
+for(let [len,angle,j] of parts){let n=j?24:1,step=angle*progress(j)/n
+for(let k=0;k<n;k++){b+=step/2;x+=len/n*cos(b);y+=len/n*sin(b);b+=step/2;q.push([x,y])}}
+let [ox,oy]=q[25*anchor];return q.map(([x,y])=>[x-ox,y-oy])}
+return {shape,parts}}
+data.forEach(([name,title,copy,P,R,w,id],i)=>{
+let {shape,parts}=model(P,R),el=document.createElement('section')
+pieces.append(el)
+let q=shape(1),X=q.map(p=>p[0]),Y=q.map(p=>p[1]),s=min(300/(max(...X)-min(...X)),300/(max(...Y)-min(...Y))),L=parts.reduce((a,b)=>a+b[0],0),m=0,marks=''
+for(let [len,angle,j] of parts){if(j){let x=420+510*(m+len/2)/L;marks+='<path stroke-dasharray="5 4" d="M'+x+' 136v94"/><text x="'+x+'" y="122" text-anchor="middle">'+j+'</text>'}m+=len}
+let jump=document.createElement('button');jump.textContent='0'+(i+1)+' / '+name;jump.onclick=()=>el.scrollIntoView({block:'start'});root.querySelector('.jump').append(jump)
+el.innerHTML='<div class="olive"><small>0'+(i+1)+' / '+T[3+i*2]+'</small><h3>'+name+'</h3></div><div class="frow"><div><p>'+T[4+i*2]+'</p></div><button class="fphoto" aria-label="'+T[20]+' '+name+'"><img alt="'+name+'" src="'+images[[0,2,1][i]]+'"></button></div><div class="foldstage"><h4>'+T[13]+' · '+name+'</h4><canvas width="1400" height="800" aria-label="'+T[13]+' '+name+'"></canvas><div class="controls"><button>'+T[9]+'</button><input type="range" aria-label="'+T[13]+' '+name+'" min="0" max="1000" value="1000"><output>100%</output><button>'+T[11]+'</button></div></div>'
+el.querySelector('.fphoto').onclick=()=>{let img=dlg.querySelector('img');img.src=images[[0,2,1][i]];img.alt=name;dlg.showModal()}
+el.insertAdjacentHTML('beforeend','<div class="drawing"><h4>'+T[14]+'</h4><div class=plan><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 410"><style>text{font:14px Poppins,sans-serif;fill:#35373a;stroke:none}</style><g stroke="#35373a" fill="none"><polyline stroke-width="'+s*w+'" stroke-linejoin="round" points="'+q.map(([x,y])=>[190+s*(x-(max(...X)+min(...X))/2),188+s*(y-(max(...Y)+min(...Y))/2)].join(',')).join(' ')+'"/><rect x="420" y="136" width="510" height="94"/>'+marks+'</g><text x="35" y="386">01   '+T[11].toUpperCase()+' / '+name.toUpperCase()+'</text><text x="420" y="386">02   '+T[16]+'</text><text x="420" y="265">1–5   '+T[17]+'</text></svg></div><button>'+T[15]+' ↓</button></div>')
+let [play,view,save]=el.querySelectorAll('.controls button,.drawing button'),c=el.querySelector('canvas').getContext('2d'),bar=el.querySelector('input'),flat=false,run=0
+const bounds=[Infinity,-Infinity,Infinity,-Infinity]
+for(let j=0;j<=120;j++)for(let [x,y] of shape(j/120)){
+bounds[0]=min(bounds[0],x);bounds[1]=max(bounds[1],x);bounds[2]=min(bounds[2],y);bounds[3]=max(bounds[3],y)}
+let [left,right,topEdge,bottom]=bounds
+function draw(){
+let t=bar.value/1000,Q=shape(t),dx=flat?0:245,dy=flat?0:-144
+let x=Q.map(p=>p[0]),y=Q.map(p=>p[1]),k=min(1320/(max(...x)-min(...x)+dx+30),748/(max(...y)-min(...y)-dy+30))
+c.resetTransform();c.clearRect(0,0,1400,800);c.translate(700-k*(max(...x)+min(...x)+dx)/2,400-k*(max(...y)+min(...y)+dy)/2);c.scale(k,k)
+c.lineJoin='round';c.lineCap='round'
+function line(f,color,width){c.beginPath();for(let [a,b] of Q)c.lineTo(a+dx*f,b+dy*f);c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+if(!flat){
+let g=c.createLinearGradient(left,topEdge,right+dx,bottom);['#383b40','#bfc4c9','#ffffff','#94979a','#494e55','#dadde1','#767b82'].forEach((a,j)=>g.addColorStop(j/6,a))
+for(let j=120;j>0;j--)line(j/120,g,w)
+}
+line(0,'#313438',w);if(!flat)line(0,'#f9fbff',w*.55)
+el.querySelector('output').value=Math.round(100*t)+'%'}
+function stop(){cancelAnimationFrame(run);run=0;play.textContent=T[9]}
+play.onclick=()=>{if(run)return stop();if(+bar.value===1000)bar.value=0;let start=performance.now()-bar.value*9;play.textContent=T[10];function frame(now){if(!el.isConnected)return;bar.value=(now-start)/9;draw();if(+bar.value<1000)run=requestAnimationFrame(frame);else stop()}run=requestAnimationFrame(frame)}
+bar.oninput=()=>{stop();draw()};view.onclick=()=>{flat=!flat;view.textContent=flat?T[12]:T[11];draw()}
+save.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([el.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download=name+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+draw()
+})
+
+}
+function projectIndex(t){
+const lines={
+ca:['Tres taules auxiliars amb revister, cadascuna feta amb una sola xapa plegada.','Un bol i una safata de pi tallats a mà, amb dues textures que contrasten.','Un showroom modular on les cortines transformen el recorregut.'],
+es:['Tres mesas auxiliares con revistero, cada una hecha con una sola chapa plegada.','Un bol y una bandeja de pino tallados a mano, con dos texturas en contraste.','Un showroom modular donde las cortinas transforman el recorrido.'],
+en:['Three side tables with magazine racks, each folded from a single metal sheet.','A hand-carved pine bowl and tray with contrasting textures.','A modular showroom where curtains reshape the visitor’s path.']
+}[language]
+$('#content').innerHTML='<div class="archiveMim"><h2>'+t[0]+'</h2><div class="shelf">'+['folded','wooden','muno'].map((key,i)=>'<button class="fileMim" data-to="'+key+'"><img src="card'+i+'.png" alt=""><span class="frontMim"><small>0'+(i+1)+' &nbsp; / &nbsp; '+t[i===2?4:3]+'</small><strong>'+['FOLDED','Wooden Set','MUNO'][i]+' <span aria-hidden="true">↗</span></strong><span>'+lines[i]+'</span></span></button>').join('')+'</div></div>'
+}
+function render(){
+releaseDrape();document.body.classList.toggle("showing",["#wooden","#muno","#plec","#folded"].includes(location.hash))
+const t=copy[langs.indexOf(language)],raw=location.hash.slice(1),page=({plec:'muno',spaces:'interiors',product:'projects',interiors:'projects',concepts:'contact',sketches:'contact',furniture:'projects',surco:'projects',cafe:'projects'})[raw]||raw
+document.documentElement.lang=language
+buttons.forEach(b=>b.setAttribute('aria-pressed',b.lang===language))
+$('#work').textContent=t[0];$('#bio').textContent=t[1];$('#contact').textContent=t[2]+' ↗'
+$('#coverTitle').textContent=t[16]
+$('#files').innerHTML=decor.map(([c,x,l,r,crop],i)=>`<button class="folder" data-to="${labels[i]}" style="--n:${i};--c:${c};--x:${x}%;--l:${l}%;--r:${r}deg;--crop:${crop}"><span class="paper"></span><b><span class="sr">${t[[1,0,2][i]]}</span>${pen(t[[1,0,2][i]],i)}</b></button>`).join('')
+const pages={wooden:["Wooden Set"],folded:['FOLDED'],about:[t[1],t[8],3],product:[t[3],'',1],interiors:[t[4],'',2],muno:['MUNO',t[10],2],contact:[t[2],t[14]],projects:[t[0],'',1]}
+const item=Object.hasOwn(pages,page)&&pages[page]
+$('main').hidden=!!item;$('article').hidden=!item
+document.title='Mireia · '+(item?item[0]:t[16])
+document.body.classList.toggle('coverOnly',!item);if(!item)return
+$('#back').textContent='← '+t[6]
+if(page==='contact'){
+const [mail,profile]=({ca:['Escriu-me un correu','Veure el perfil'],es:['Escríbeme un correo','Ver perfil'],en:['Send me an email','View profile']})[language]
+$('#content').innerHTML='<div class="reach"><div><h2>'+t[2]+'</h2><p>'+t[14]+'</p></div><div><a href="mailto:fetamb.mim@gmail.com"><i aria-hidden="true">MM</i><span><strong>Mireia Martínez</strong>fetamb.mim@gmail.com<small>'+mail+' ↗</small></span></a><a href="https://www.instagram.com/mimmstudio_/" target="_blank" rel="noopener noreferrer"><i aria-hidden="true">'+$('#brand').innerHTML+'</i><span><strong>Instagram</strong>@mimmstudio_<small>'+profile+' ↗</small></span></a></div></div>';return}
+if(page==='projects')return projectIndex(t);if(page==='about'){
+const [quote,...paragraphs]=({"es":["Me interesa tanto el objeto como el espacio que lo rodea.","Soy Mireia Martínez, estudiante de cuarto curso de Diseño de Producto. Me interesa especialmente el diseño de mobiliario y objetos cotidianos, la exploración de formas, materiales y la manera en que interactuamos con ellos.","Disfruto especialmente de las primeras fases del proceso creativo. Coger una libreta, hacer bocetos rápidos, experimentar con diferentes formas y conceptualizar ideas. Me gusta la libertad que existe en esos primeros trazos, cuando todavía todo es posible.","A lo largo de estos años también he descubierto cuánto disfruto imaginando el contexto de cada producto. Dónde estará, para quién está pensado, qué estética tendrá y cómo convivirá con otros elementos. Una curiosidad que ha despertado en mí un interés por el diseño de interiores, especialmente por la decoración y la composición de espacios.","Entiendo el diseño como una forma de conectar objetos, personas y espacios, buscando un equilibrio entre funcionalidad, estética y personalidad."],"ca":["M’interessa tant l’objecte com l’espai que l’envolta.","Soc la Mireia Martínez, estudiant de quart curs de Disseny de Producte. M’interessa especialment dissenyar mobiliari i objectes quotidians, explorar formes i materials i entendre com hi interactuem.","Gaudeixo especialment de les primeres fases del procés creatiu. Agafar una llibreta, fer esbossos ràpids, experimentar amb formes diferents i donar cos a les idees. M’agrada la llibertat d’aquests primers traços, quan encara tot és possible.","Al llarg d’aquests anys també he descobert com m’agrada imaginar el context de cada producte. On anirà, per a qui està pensat, quina estètica tindrà i com conviurà amb els altres elements. Aquesta curiositat m’ha despertat l’interès pel disseny d’interiors, especialment per la decoració i la composició d’espais.","Entenc el disseny com una manera de connectar objectes, persones i espais, tot buscant un equilibri entre funcionalitat, estètica i personalitat."],"en":["I’m as interested in the object as I am in the space around it.","I’m Mireia Martínez, a fourth-year Product Design student. I’m particularly drawn to designing furniture and everyday objects, exploring forms and materials, and understanding how we interact with them.","I especially enjoy the early stages of the creative process. Picking up a sketchbook, making quick sketches, experimenting with different shapes and giving form to ideas. I love the freedom of those first few lines, when anything is still possible.","Over the past few years, I’ve also discovered how much I enjoy imagining the setting for each product. Where will it go? Who will use it? What will it look like, and how will it sit alongside other objects? That curiosity has drawn me to interior design, particularly decoration and spatial composition.","I see design as a way to connect objects, people and spaces, seeking a balance between function, aesthetics and personality."]})[language]
+$('#content').innerHTML='<div class="aboutMim"><div><h2>'+t[1]+'</h2><blockquote>'+quote+'</blockquote></div><div>'+paragraphs.map(x=>'<p>'+x+'</p>').join('')+'<div class="bioLinks"><button data-to="projects">'+t[0]+' ↗</button><button data-to="contact">'+t[2]+' ↗</button></div></div></div>'
+return}
+if(page==='wooden')return wooden();if(page==='folded')return folded();if(page==='muno')return showroom()
+const [name,desc,img]=item, links={product:[['folded','FOLDED'],['wooden','WOODEN SET']],interiors:[['muno','MUNO']],projects:[['product',t[3]],['interiors',t[4]]],about:[['projects',t[0]]]}
+$('#content').innerHTML=`<div><h2>${name}</h2><p>${desc}</p>${(links[page]||[]).map(([id,title])=>'<button class="link" data-to="'+id+'">'+title+' ↗</button>').join('')}</div>${page==='interiors'?'<figure><button data-to="muno"><img class="preview" alt="MUNO showroom" src="mim39.svg"></button></figure>':page==='product'?'<figure><button data-to="folded"><img style="display:block;width:100%" alt="FOLDED" src="mim65.png"></button></figure>':img===undefined?'':'<figure><span class="photo" style="--pos:'+positions[img]+'"></span><figcaption>'+t[7]+'</figcaption></figure>'}`
+}
+buttons.forEach(b=>b.onclick=()=>{language=b.lang;localStorage.setItem('language',language);render()})
+document.onclick=e=>{const b=e.target.closest('button');if(!b||b.lang)return
+const target=b.dataset.to??({work:'projects',brand:'',bio:'about',contact:'contact'})[b.id]
+if(b.id==='back'&&history.state?.internal)return history.back()
+if(target!==undefined){history.pushState({internal:!!target},'',location.pathname+(target?'#'+target:''));navigate()}}
+function navigate(){scrollTo(0,0);render();scrollTo(0,0);$($('main').hidden?'#back':'aside [aria-pressed=true]').focus({preventScroll:true})}
+onpopstate=navigate;onkeydown=e=>{if(e.key==='Escape'&&location.hash&&!$('dialog[open]'))$('#back').click()};render()
+</script></body></html>
+
+
+
+
